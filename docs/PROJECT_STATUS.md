@@ -22,9 +22,11 @@ Leg oefenactiviteiten en resultaten als eerste vast. Zonder die gegevens kun je 
 
 ### P2 – Persoonlijke begeleiding en nieuwe oefenvormen
 
+- [ ] Leg op web en Android per poging vast of de leerling vallende noten of bladmuziek gebruikte en welke hulp aanstond, zoals nootnamen en vingerzetting. Neem deze gegevens mee in back-ups. Voeg bij **Afspeelsnelheid** 60%, 70%, 80% en 90% toe.
 - [x] Stel op web en Android een korte oefening voor op basis van terugkerende fouten bij de eerste twee aanslagmomenten van een maat. Toon de tellingen voor eerdere en recente vergelijkbare pogingen en laat de leerling het voorgestelde tempo aanpassen.
 - [ ] Breid adaptieve voorstellen uit naar andere patronen, oefenfrasen en wijzigingen in handmodus.
-- [ ] Bied een dagelijks oefenblokje van vijf minuten aan met één concreet doel en een korte terugblik.
+- [ ] Bied een dagelijks oefenblokje van ongeveer vijf minuten aan. Wissel een passage die een paar dagen eerder goed ging af met een overgang die nog lastig is en een stukje uit het huidige of een nieuw stuk. Sluit af met een korte terugblik waarin de leerling eerst zelf kiest wat het lastigst was.
+- [ ] Stel bij passages die een paar keer goed gaan stap voor stap minder hulp voor, bijvoorbeeld eerst zonder nootnamen, dan met minder vingerzetting en daarna vanaf bladmuziek. Sluit af met een poging zonder hulp. Laat de leerling de aanwijzingen direct weer aanzetten.
 - [x] Beloon op web en Android het eerste volledige catalogusstuk, spelen in de maat, drie toonladders met beide handen afzonderlijk, minder gemiste aanslagen in een passage en het halen van het oorspronkelijke tempo. Ken deze vijf badges ook toe op basis van bestaand of hersteld oefenbewijs.
 - [x] Beloon op web en Android een eerste volledig catalogusstuk met beide handen, vijf verschillende stukken, een geslaagde terugkeer na zeven dagen, het verbinden van aangrenzende frasen en een poging op tempo zonder gemiste of extra aanslagen. Gebruik ook eerder lokaal of hersteld oefenbewijs.
 - [x] Bied via **Menu → Pianolessen** op web en Android drie introductielessen aan. Begin met een geïllustreerde zelfcheck voor houding, vind de C en speel op vier tellen, en speel een eerste melodie met optionele vingerzetting. Bewaar de lesvoortgang lokaal.
@@ -54,10 +56,8 @@ Leg oefenactiviteiten en resultaten als eerste vast. Zonder die gegevens kun je 
 - [x] Toon **Je speelniveau** bovenaan **Oefengegevens** op web en Android. Gebruik vijf spelerstitels, licht de inschatting toe en reserveer **Expert** voor volledige uitvoeringen. Toon ook herhaalde oefenresultaten op een hoger niveau als aanvulling op een aangetoonde prestatie.
 - [ ] Kalibreer de drempels voor de speelniveaukaart met uiteenlopende echte oefenhistorieën, waaronder MIDI, microfoon, schermklavier en verschillende oefenstanden.
 - [ ] Verhoog het tempo optioneel automatisch na meerdere beheerste herhalingen op hetzelfde tempo. Laat de leerling het vorige tempo terugzetten.
-- [ ] Bied eerder beheerste passages na een paar dagen opnieuw aan om te zien wat is blijven hangen.
 - [ ] Oefen aangrenzende fragmenten samen zodra ze afzonderlijk goed gaan, met extra aandacht voor de overgang.
 - [ ] Maak van een terugkerend foutpatroon een korte oefening, bijvoorbeeld twee noten uit een lastige sprong. Laat de leerling die beweging daarna opnieuw in het fragment spelen.
-- [ ] Bied bij bekende passages geleidelijk minder hulp aan, bijvoorbeeld van nootnamen en toetsaanwijzingen naar oefenen vanaf bladmuziek. Laat de leerling de aanwijzingen direct weer aanzetten.
 - [ ] Bied losse oefeningen aan voor van blad spelen met onbekende fragmenten, ritme op één toets, gehoortraining en voor meer toonladders en arpeggio’s.
 
 ## Android-onderhoud
