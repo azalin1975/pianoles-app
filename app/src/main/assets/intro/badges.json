@@ -1,0 +1,18 @@
+[
+  {"id":"first-piano-lessons","throughLesson":3,"title":"badge_first_title","image":"badge-first","color":"#b3a5f8"},
+  {"id":"read-music","throughLesson":8,"title":"badge_read_title","image":"badge-reading","color":"#ffb4bc"},
+  {"id":"two-hands","throughLesson":10,"title":"badge_duet_title","image":"badge-duet","color":"#8ae0ce"},
+  {"id":"reading-staff","fromLesson":11,"throughLesson":14,"title":"badge_staff_title","image":"badge-reading-staff","color":"#b3a5f8"},
+  {"id":"reading-symbols","fromLesson":11,"throughLesson":17,"title":"badge_symbols_title","image":"badge-reading-symbols","color":"#ffcd70"},
+  {"id":"reading-score","fromLesson":11,"throughLesson":20,"title":"badge_score_title","image":"badge-reading-score","color":"#8ae0ce"},
+  {"id":"first-piece","title":"badge_first_piece","image":"badge-first-piece","color":"#ffcd70","percent":50},
+  {"id":"steady-beat","title":"badge_steady_beat","image":"badge-steady-beat","color":"#b3a5f8","percent":90,"minimumNotes":24},
+  {"id":"three-scales","title":"badge_three_scales","image":"badge-three-scales","color":"#8ae0ce","percent":75,"pieces":["c-major-scale-left","c-major-scale-right","g-major-scale-left","g-major-scale-right","f-major-scale-left","f-major-scale-right"]},
+  {"id":"tricky-passage","title":"badge_tricky_passage","image":"badge-tricky-passage","color":"#ffb4bc","reductionPercent":30,"window":3},
+  {"id":"original-tempo","title":"badge_original_tempo","image":"badge-original-tempo","color":"#9db6ff","percent":75,"tempo":1},
+  {"id":"full-duet","title":"badge_full_duet","image":"badge-full-duet","color":"#ffb29f","percent":75},
+  {"id":"five-pieces","title":"badge_five_pieces","image":"badge-five-pieces","color":"#8adaee","percent":50,"minimumPieces":5},
+  {"id":"still-remembered","title":"badge_still_remembered","image":"badge-still-remembered","color":"#c9afff","percent":75,"minimumDays":7},
+  {"id":"link-phrases","title":"badge_link_phrases","image":"badge-link-phrases","color":"#7fe5bc","percent":75},
+  {"id":"no-misses","title":"badge_no_misses","image":"badge-no-misses","color":"#ffd072","minimumNotes":24}
+]

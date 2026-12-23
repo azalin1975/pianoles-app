@@ -1,0 +1,40 @@
+name: PianoLes tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --experimental-test-isolation=none --test tests/unit/*.test.cjs
+
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pianoles-tests" --no-save esbuild@0.28.2 playwright-core@1.57.0
+          "$RUNNER_TEMP/pianoles-tests/node_modules/.bin/playwright-core" install --with-deps chromium
+      - name: Run browser and Java integration tests
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/pianoles-tests/node_modules"
+          export PIANOLES_ESBUILD="$NODE_PATH/.bin/esbuild"
+          node --experimental-test-isolation=none --test tests/integration/*.test.cjs

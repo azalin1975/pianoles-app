@@ -1,0 +1,668 @@
+[
+  {
+    "id": "intro-posture",
+    "firstBadge": true,
+    "title": "intro_posture",
+    "steps": [
+      {
+        "title": "intro_sit",
+        "body": "intro_sit_body",
+        "image": "posture"
+      },
+      {
+        "title": "intro_feet",
+        "body": "intro_feet_body",
+        "image": "feet"
+      },
+      {
+        "title": "intro_shoulders",
+        "body": "intro_shoulders_body",
+        "image": "posture"
+      },
+      {
+        "title": "intro_hand",
+        "body": "intro_hand_body",
+        "image": "hand"
+      }
+    ],
+    "blockHeading": "course_piano_start",
+    "sectionHeading": "course_first_melody"
+  },
+  {
+    "id": "intro-middle-c",
+    "firstBadge": true,
+    "title": "intro_c",
+    "seconds": 4,
+    "steps": [
+      {
+        "title": "intro_find",
+        "body": "intro_find_example",
+        "image": "keys",
+        "interaction": "find-c"
+      },
+      {
+        "title": "intro_four",
+        "body": "intro_c_ready_body",
+        "image": "keys",
+        "interaction": "ready-c"
+      }
+    ],
+    "reviewLesson": "intro-posture",
+    "defaultSheet": false
+  },
+  {
+    "id": "intro-first-melody",
+    "firstBadge": true,
+    "title": "intro_melody",
+    "seconds": 6,
+    "steps": [
+      {
+        "title": "intro_fingers",
+        "body": "intro_fingers_body",
+        "image": "fingers"
+      },
+      {
+        "title": "intro_pattern",
+        "body": "intro_pattern_body",
+        "image": "fingers"
+      }
+    ],
+    "reviewLesson": "intro-middle-c",
+    "defaultSheet": false
+  },
+  {
+    "id": "intro-pulse",
+    "title": "intro_pulse",
+    "seconds": 8,
+    "lessonNumber": 4,
+    "steps": [
+      {
+        "title": "intro_pulse_learn",
+        "body": "intro_pulse_body",
+        "image": "keys"
+      },
+      {
+        "title": "intro_pulse_question",
+        "body": "intro_pulse_task",
+        "interaction": "quiz",
+        "choices": [
+          "intro_pulse_a",
+          "intro_pulse_b"
+        ],
+        "correct": 0
+      },
+      {
+        "title": "intro_pulse_play",
+        "body": "intro_pulse_practice",
+        "image": "keys"
+      }
+    ],
+    "reviewLesson": "intro-middle-c",
+    "defaultSheet": false,
+    "sectionHeading": "course_rhythm_notes_touch"
+  },
+  {
+    "id": "intro-read",
+    "title": "intro_read",
+    "seconds": 8,
+    "lessonNumber": 5,
+    "steps": [
+      {
+        "title": "intro_read_learn",
+        "body": "intro_read_body",
+        "note": "music_symbols_reminder",
+        "image": "staff-cde"
+      },
+      {
+        "title": "intro_read_question",
+        "body": "intro_key_task",
+        "image": "staff-c",
+        "interaction": "staff-key",
+        "key": 0,
+        "alt": "intro_staff_c"
+      },
+      {
+        "title": "intro_read_question",
+        "body": "intro_key_task",
+        "image": "staff-d",
+        "interaction": "staff-key",
+        "key": 1,
+        "alt": "intro_staff_d"
+      },
+      {
+        "title": "intro_read_question",
+        "body": "intro_key_task",
+        "image": "staff-e",
+        "interaction": "staff-key",
+        "key": 2,
+        "alt": "intro_staff_e"
+      },
+      {
+        "title": "intro_read_rhythm_title",
+        "body": "intro_read_rhythm",
+        "image": "staff-rhythm"
+      },
+      {
+        "title": "intro_read_play",
+        "body": "intro_read_practice"
+      }
+    ],
+    "reviewLesson": "intro-read",
+    "defaultSheet": true,
+    "preparations": [
+      {
+        "id": "intro-read-familiar",
+        "seconds": 6,
+        "label": "intro_read_familiar"
+      }
+    ]
+  },
+  {
+    "id": "intro-left",
+    "title": "intro_left",
+    "seconds": 12,
+    "lessonNumber": 6,
+    "steps": [
+      {
+        "title": "intro_left_learn",
+        "body": "intro_left_body",
+        "image": "course-left"
+      },
+      {
+        "title": "intro_left_question",
+        "body": "intro_left_task",
+        "interaction": "quiz",
+        "choices": [
+          "intro_left_a",
+          "intro_left_b"
+        ],
+        "correct": 0,
+        "examples": [
+          "example-left-a",
+          "example-left-b"
+        ]
+      },
+      {
+        "title": "intro_left_play",
+        "body": "intro_left_practice",
+        "image": "course-left"
+      }
+    ],
+    "reviewLesson": "intro-middle-c",
+    "defaultSheet": false
+  },
+  {
+    "id": "intro-touch",
+    "title": "intro_touch",
+    "seconds": 8,
+    "lessonNumber": 7,
+    "steps": [
+      {
+        "title": "intro_touch_learn",
+        "body": "intro_touch_body",
+        "image": "fingers"
+      },
+      {
+        "title": "intro_touch_question",
+        "body": "intro_touch_task",
+        "interaction": "quiz",
+        "choices": [
+          "intro_touch_a",
+          "intro_touch_b"
+        ],
+        "correct": 1,
+        "examples": [
+          "example-touch-a",
+          "example-touch-b"
+        ]
+      },
+      {
+        "title": "intro_touch_play",
+        "body": "intro_touch_practice",
+        "image": "fingers"
+      }
+    ],
+    "reviewLesson": "intro-first-melody",
+    "defaultSheet": false
+  },
+  {
+    "id": "intro-five",
+    "title": "intro_five",
+    "seconds": 8,
+    "lessonNumber": 8,
+    "assessment": "sight",
+    "badge": "read-music",
+    "checks": [
+      {
+        "id": "intro-five-check",
+        "seconds": 8
+      },
+      {
+        "id": "intro-five-check-b",
+        "seconds": 8
+      }
+    ],
+    "steps": [
+      {
+        "title": "intro_five_learn",
+        "body": "intro_five_body",
+        "image": "staff-fg"
+      },
+      {
+        "title": "intro_read_question",
+        "body": "intro_key_task",
+        "image": "staff-f",
+        "interaction": "staff-key",
+        "key": 3,
+        "alt": "intro_staff_f"
+      },
+      {
+        "title": "intro_read_question",
+        "body": "intro_key_task",
+        "image": "staff-g",
+        "interaction": "staff-key",
+        "key": 4,
+        "alt": "intro_staff_g"
+      },
+      {
+        "title": "intro_five_question",
+        "body": "intro_five_task",
+        "interaction": "quiz",
+        "choices": [
+          "intro_five_a",
+          "intro_five_b"
+        ],
+        "correct": 0
+      },
+      {
+        "title": "intro_five_play",
+        "body": "intro_five_practice",
+        "image": "course-five"
+      }
+    ],
+    "reviewLesson": "intro-read",
+    "defaultSheet": true,
+    "preparations": [
+      {
+        "id": "intro-five-rhythm",
+        "seconds": 8,
+        "label": "intro_five_rhythm"
+      }
+    ],
+    "sectionHeading": "course_sight_and_hands"
+  },
+  {
+    "id": "intro-relay",
+    "title": "intro_relay",
+    "seconds": 16,
+    "lessonNumber": 9,
+    "twoHands": true,
+    "steps": [
+      {
+        "title": "intro_relay_learn",
+        "body": "intro_relay_body",
+        "image": "keys"
+      },
+      {
+        "title": "intro_relay_question",
+        "body": "intro_relay_task",
+        "interaction": "quiz",
+        "choices": [
+          "intro_relay_a",
+          "intro_relay_b"
+        ],
+        "correct": 1
+      },
+      {
+        "title": "intro_relay_play",
+        "body": "intro_relay_practice",
+        "image": "keys"
+      }
+    ],
+    "reviewLesson": "intro-pulse",
+    "defaultSheet": false
+  },
+  {
+    "id": "intro-duet",
+    "title": "intro_duet",
+    "seconds": 8,
+    "lessonNumber": 10,
+    "twoHands": true,
+    "assessment": "duet",
+    "badge": "two-hands",
+    "preparations": [
+      {
+        "id": "intro-duet-right",
+        "seconds": 8,
+        "label": "intro_practice_right"
+      },
+      {
+        "id": "intro-duet-left",
+        "seconds": 8,
+        "label": "intro_practice_left"
+      }
+    ],
+    "steps": [
+      {
+        "title": "intro_duet_learn",
+        "body": "intro_duet_body",
+        "image": "keys"
+      },
+      {
+        "title": "intro_duet_question",
+        "body": "intro_duet_task",
+        "interaction": "quiz",
+        "choices": [
+          "intro_duet_a",
+          "intro_duet_b"
+        ],
+        "correct": 0,
+        "examples": [
+          "example-duet-a",
+          "example-duet-b"
+        ]
+      },
+      {
+        "title": "intro_duet_play",
+        "body": "intro_duet_practice",
+        "image": "keys"
+      }
+    ],
+    "reviewLesson": "intro-relay",
+    "defaultSheet": false
+  },
+  {
+    "id": "intro-reading-1",
+    "seconds": 8,
+    "title": "reading_1",
+    "lessonNumber": 11,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-1-check",
+        "seconds": 8
+      }
+    ],
+    "reviewLesson": "intro-five",
+    "steps": [
+      {
+        "title": "reading_1",
+        "body": "reading_1_body",
+        "image": "reading-example-1"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ],
+    "blockHeading": "reading_course",
+    "sectionHeading": "course_staff_and_meter"
+  },
+  {
+    "id": "intro-reading-2",
+    "seconds": 8,
+    "title": "reading_2",
+    "lessonNumber": 12,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-2-check",
+        "seconds": 8
+      }
+    ],
+    "reviewLesson": "intro-reading-1",
+    "steps": [
+      {
+        "title": "reading_2",
+        "body": "reading_2_body",
+        "image": "reading-example-2"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ]
+  },
+  {
+    "id": "intro-reading-3",
+    "seconds": 6,
+    "title": "reading_3",
+    "lessonNumber": 13,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-3-check",
+        "seconds": 6
+      }
+    ],
+    "reviewLesson": "intro-reading-2",
+    "steps": [
+      {
+        "title": "reading_3",
+        "body": "reading_3_body",
+        "image": "reading-example-3"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ],
+    "preparations": [
+      {
+        "id": "intro-reading-3-four",
+        "seconds": 8,
+        "label": "reading_four_beats"
+      }
+    ]
+  },
+  {
+    "id": "intro-reading-4",
+    "seconds": 8,
+    "title": "reading_4",
+    "lessonNumber": 14,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-4-check",
+        "seconds": 8
+      }
+    ],
+    "reviewLesson": "intro-reading-3",
+    "steps": [
+      {
+        "title": "reading_4",
+        "body": "reading_4_body",
+        "image": "reading-example-4"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ],
+    "badge": "reading-staff",
+    "preparations": [
+      {
+        "id": "intro-reading-4-alternate",
+        "seconds": 16,
+        "label": "reading_switch_hands",
+        "twoHands": true
+      }
+    ]
+  },
+  {
+    "id": "intro-reading-5",
+    "seconds": 8,
+    "title": "reading_5",
+    "lessonNumber": 15,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-5-check",
+        "seconds": 8
+      }
+    ],
+    "reviewLesson": "intro-reading-4",
+    "steps": [
+      {
+        "title": "reading_5",
+        "body": "reading_5_body",
+        "image": "reading-example-5"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ],
+    "sectionHeading": "course_accidentals_and_ties"
+  },
+  {
+    "id": "intro-reading-6",
+    "seconds": 12,
+    "title": "reading_6",
+    "lessonNumber": 16,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-6-check",
+        "seconds": 12
+      }
+    ],
+    "reviewLesson": "intro-reading-5",
+    "steps": [
+      {
+        "title": "reading_6",
+        "body": "reading_6_body",
+        "image": "reading-example-6"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ],
+    "preparations": [
+      {
+        "id": "intro-reading-6-flat",
+        "seconds": 16,
+        "label": "reading_flat_signature"
+      }
+    ]
+  },
+  {
+    "id": "intro-reading-7",
+    "seconds": 8,
+    "title": "reading_7",
+    "lessonNumber": 17,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-7-check",
+        "seconds": 8
+      }
+    ],
+    "reviewLesson": "intro-reading-6",
+    "steps": [
+      {
+        "title": "reading_7",
+        "body": "reading_7_body",
+        "image": "reading-example-7"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ],
+    "badge": "reading-symbols"
+  },
+  {
+    "id": "intro-reading-8",
+    "seconds": 16,
+    "title": "reading_8",
+    "lessonNumber": 18,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-8-check",
+        "seconds": 16
+      }
+    ],
+    "reviewLesson": "intro-reading-7",
+    "steps": [
+      {
+        "title": "reading_8",
+        "body": "reading_8_body",
+        "image": "reading-example-8"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ],
+    "sectionHeading": "course_repeats_expression_sight"
+  },
+  {
+    "id": "intro-reading-9",
+    "seconds": 8,
+    "title": "reading_9",
+    "lessonNumber": 19,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "checks": [
+      {
+        "id": "intro-reading-9-check",
+        "seconds": 8
+      }
+    ],
+    "reviewLesson": "intro-reading-8",
+    "steps": [
+      {
+        "title": "reading_9",
+        "body": "reading_9_body",
+        "image": "reading-example-9"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ]
+  },
+  {
+    "id": "intro-reading-10",
+    "seconds": 16,
+    "title": "reading_10",
+    "lessonNumber": 20,
+    "assessment": "sight",
+    "defaultSheet": true,
+    "requireAllChecks": true,
+    "checks": [
+      {
+        "id": "intro-reading-10-check",
+        "seconds": 16
+      },
+      {
+        "id": "intro-reading-10-bass",
+        "seconds": 12
+      }
+    ],
+    "reviewLesson": "intro-reading-9",
+    "steps": [
+      {
+        "title": "reading_10",
+        "body": "reading_10_body",
+        "image": "reading-example-10"
+      },
+      {
+        "title": "reading_play",
+        "body": "reading_practice"
+      }
+    ],
+    "badge": "reading-score"
+  }
+]

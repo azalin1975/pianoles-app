@@ -1,0 +1,20 @@
+{
+  "levels": ["level_beginner", "level_easy", "level_difficult", "level_advanced", "level_extra_difficult"],
+  "minimumDays": 2,
+  "developing": {
+    "pieces": 2,
+    "assessed": 8,
+    "tempo": 0.5,
+    "accuracy": 75,
+    "onTime": 60,
+    "extra": 25
+  },
+  "mastered": {
+    "pieces": 3,
+    "assessed": 32,
+    "tempo": 1,
+    "accuracy": 90,
+    "onTime": 85,
+    "extra": 10
+  }
+}

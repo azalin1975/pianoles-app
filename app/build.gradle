@@ -1,0 +1,135 @@
+import javax.inject.Inject
+
+plugins {
+    id 'com.android.application' version '8.9.2'
+}
+
+def appVersion = providers.fileContents(rootProject.layout.projectDirectory.file('VERSION')).asText.get().trim()
+def versionMatch = appVersion =~ /^([0-9]{1,2})\.([0-9]{1,3})\.([0-9]{1,3})(?:-alpha\.([1-9][0-9]?))?$/
+if (!versionMatch.matches()) {
+    throw new GradleException("Invalid PianoLes version: $appVersion")
+}
+def versionParts = (1..3).collect { versionMatch.group(it).toInteger() }
+def releaseOrder = versionMatch.group(4) == null ? 99 : versionMatch.group(4).toInteger()
+if (releaseOrder >= 99 && versionMatch.group(4) != null) throw new GradleException('Alpha number must be below 99')
+def appVersionCode = (versionParts[0] * 1000000 + versionParts[1] * 1000 + versionParts[2]) * 100 + releaseOrder
+
+def buildCommit = providers.exec {
+    workingDir rootProject.projectDir
+    commandLine 'git', 'rev-parse', '--short=12', 'HEAD'
+    ignoreExitValue = true
+}
+def appBuildId = 'unknown'
+if (buildCommit.result.get().exitValue == 0) {
+    appBuildId = buildCommit.standardOutput.asText.get().trim()
+}
+
+android {
+    namespace 'nl.pianoles'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'nl.pianoles'
+        minSdk 26
+        targetSdk 36
+        testInstrumentationRunner 'nl.pianoles.nativepreview.PracticeHistoryInstrumentation'
+        versionCode appVersionCode
+        versionName appVersion
+        resValue "string", "pianoles_version", appVersion
+        resValue "string", "pianoles_build_id", appBuildId
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets {
+        main.assets.srcDirs = []
+    }
+}
+
+/** Package the shared scores, attribution, notation and localized messages. */
+abstract class PackageNativeScores extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getSharedAssets()
+
+    @InputFile
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract RegularFileProperty getMusicCredits()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDirectory()
+
+    @Inject
+    abstract FileSystemOperations getFileOperations()
+
+    /** Copy the shared assets used by the native UI. */
+    @TaskAction
+    void copyScores() {
+        fileOperations.sync {
+            from(sharedAssets) { include('song-catalog.json', 'practice-level-rules.json', 'songs/*.json', 'fonts/Bravura*', 'languages/*.json', 'intro/*.json', 'intro/*.webp', 'intro/*.wav') }
+            from(musicCredits) { include('music-sources.html') }
+            into(outputDirectory)
+        }
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    def packageScores = tasks.register("package${variant.name.capitalize()}NativeScores", PackageNativeScores) {
+        sharedAssets.set(layout.projectDirectory.dir('src/main/assets'))
+        musicCredits.set(layout.projectDirectory.file('src/main/shared/music-sources.html'))
+        outputDirectory.set(layout.buildDirectory.dir("generated/nativeScores/${variant.name}"))
+    }
+    variant.sources.assets.addGeneratedSourceDirectory(packageScores, { task -> task.outputDirectory })
+}
+
+// Inspect the actual Play artifact even on an incremental build. The DSL flags
+// alone cannot detect a later -dontobfuscate or -dontoptimize directive.
+tasks.matching { it.name == 'bundleRelease' }.configureEach {
+    def bundle = layout.buildDirectory.file('outputs/bundle/release/app-release.aab')
+    def mapping = layout.buildDirectory.file('outputs/mapping/release/mapping.txt')
+    def assets = tasks.named('packageReleaseNativeScores').flatMap { it.outputDirectory }
+    def release = android.buildTypes.release
+    doLast {
+        if (!release.minifyEnabled || !release.shrinkResources) {
+            throw new GradleException('Play builds require code and resource shrinking.')
+        }
+        new java.util.zip.ZipFile(bundle.get().asFile).withCloseable { zip ->
+            def metadata = zip.getEntry('BUNDLE-METADATA/com.android.tools/r8.json')
+            def embedded = zip.getEntry('BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map')
+            if (!metadata || !embedded || embedded.size <= 0) {
+                throw new GradleException('Missing R8 metadata or mapping in the Play bundle.')
+            }
+            def options = new groovy.json.JsonSlurper().parse(zip.getInputStream(metadata)).options
+            if (!options.isShrinkingEnabled || !options.isOptimizationsEnabled || !options.isObfuscationEnabled) {
+                throw new GradleException('R8 must shrink, optimize and obfuscate the Play build.')
+            }
+            def localMap = mapping.get().asFile
+            if (!Arrays.equals(localMap.bytes, zip.getInputStream(embedded).bytes)) {
+                throw new GradleException('The local R8 mapping differs from the Play bundle.')
+            }
+            if (!localMap.readLines('UTF-8').any { line ->
+                def match = line =~ /^(nl\.pianoles\.[^ ]+) -> ([^ ]+):$/
+                match.matches() && match.group(1) != match.group(2)
+            }) {
+                throw new GradleException('R8 did not rename any PianoLes classes.')
+            }
+            // The score loader uses asset paths at runtime. Check every generated
+            // asset byte for byte, including translations and imported lesson art.
+            def root = assets.get().asFile
+            if (!new File(root, 'song-catalog.json').isFile()) throw new GradleException('Missing native catalog.')
+            root.eachFileRecurse(groovy.io.FileType.FILES) { file ->
+                def path = root.toPath().relativize(file.toPath()).toString().replace(File.separator, '/')
+                def entry = zip.getEntry("base/assets/${path}")
+                if (!entry || !Arrays.equals(file.bytes, zip.getInputStream(entry).bytes)) {
+                    throw new GradleException("Missing or changed Play asset: ${path}")
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101118">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <link rel="preload" href="intro/fingers.webp" as="image">
+  <title>PianoLes</title>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="app.min.js"></script>
+</head>
+<body>
+  <!-- Font Awesome Free 7.3.1 icons by Fonticons, Inc. (CC BY 4.0). See README.md. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-sliders" viewBox="0 0 512 512"><path d="M32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 224zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384z"/></symbol>
+    <symbol id="icon-music" viewBox="0 0 512 512"><path d="M468 7c7.6 6.1 12 15.3 12 25l0 304c0 44.2-43 80-96 80s-96-35.8-96-80 43-80 96-80c11.2 0 22 1.6 32 4.6l0-116.7-224 49.8 0 206.3c0 44.2-43 80-96 80s-96-35.8-96-80 43-80 96-80c11.2 0 22 1.6 32 4.6L128 96c0-15 10.4-28 25.1-31.2l288-64c9.5-2.1 19.4 .2 27 6.3z"/></symbol>
+    <symbol id="icon-book-open" viewBox="0 0 512 512"><path d="M256 141.3l0 309.3 .5-.2C311.1 427.7 369.7 416 428.8 416l19.2 0 0-320-19.2 0c-42.2 0-84.1 8.4-123.1 24.6-16.8 7-33.4 13.9-49.7 20.7zM230.9 61.5L256 72 281.1 61.5C327.9 42 378.1 32 428.8 32L464 32c26.5 0 48 21.5 48 48l0 352c0 26.5-21.5 48-48 48l-35.2 0c-50.7 0-100.9 10-147.7 29.5l-12.8 5.3c-7.9 3.3-16.7 3.3-24.6 0l-12.8-5.3C184.1 490 133.9 480 83.2 480L48 480c-26.5 0-48-21.5-48-48L0 80C0 53.5 21.5 32 48 32l35.2 0c50.7 0 100.9 10 147.7 29.5z"/></symbol>
+    <symbol id="icon-file-arrow-up" viewBox="0 0 384 512"><path d="M0 64C0 28.7 28.7 0 64 0L213.5 0c17 0 33.3 6.7 45.3 18.7L365.3 125.3c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm208-5.5l0 93.5c0 13.3 10.7 24 24 24L325.5 176 208 58.5zM209 263c-9.4-9.4-24.6-9.4-33.9 0l-64 64c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l23-23 0 86.1c0 13.3 10.7 24 24 24s24-10.7 24-24l0-86.1 23 23c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-64-64z"/></symbol>
+    <symbol id="icon-microphone" viewBox="0 0 384 512"><path d="M192 0C139 0 96 43 96 96l0 128c0 53 43 96 96 96s96-43 96-96l0-128c0-53-43-96-96-96zM48 184c0-13.3-10.7-24-24-24S0 170.7 0 184l0 40c0 97.9 73.3 178.7 168 190.5l0 49.5-48 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-48 0 0-49.5c94.7-11.8 168-92.6 168-190.5l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c0 79.5-64.5 144-144 144S48 303.5 48 224l0-40z"/></symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 576 512"><path d="M64 64C28.7 64 0 92.7 0 128L0 384c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64L64 64zm16 64l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zM64 240c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zM176 128l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zM160 240c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm16 80l224 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-224 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zm80-176c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm16 80l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zm80-80c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm16 80l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16zm80-80c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32zm16 80l32 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16z"/></symbol>
+    <symbol id="icon-volume-high" viewBox="0 0 640 512"><path d="M533.6 32.5c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C557.5 113.8 592 180.8 592 256s-34.5 142.2-88.7 186.3c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5C598.5 426.7 640 346.2 640 256S598.5 85.2 533.6 32.5zM473.1 107c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C475.3 170.7 496 210.9 496 256s-20.7 85.3-53.2 111.8c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5c43.2-35.2 70.9-88.9 70.9-149s-27.7-113.8-70.9-149zm-60.5 74.5c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C393.1 227.6 400 241 400 256s-6.9 28.4-17.7 37.3c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5C434.1 312.9 448 286.1 448 256s-13.9-56.9-35.4-74.5zM80 352l48 0 134.1 119.2c6.4 5.7 14.6 8.8 23.1 8.8 19.2 0 34.8-15.6 34.8-34.8l0-378.4c0-19.2-15.6-34.8-34.8-34.8-8.5 0-16.7 3.1-23.1 8.8L128 160 80 160c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48z"/></symbol>
+    <symbol id="icon-volume-xmark" viewBox="0 0 576 512"><path d="M48 352l48 0 134.1 119.2c6.4 5.7 14.6 8.8 23.1 8.8 19.2 0 34.8-15.6 34.8-34.8l0-378.4c0-19.2-15.6-34.8-34.8-34.8-8.5 0-16.7 3.1-23.1 8.8L96 160 48 160c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48zM367 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z"/></symbol>
+    <symbol id="icon-xmark" viewBox="352 160 192 192"><path d="M367 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 448 512"><path d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 384 512"><path d="M48 32C21.5 32 0 53.5 0 80L0 432c0 26.5 21.5 48 48 48l64 0c26.5 0 48-21.5 48-48l0-352c0-26.5-21.5-48-48-48L48 32zm224 0c-26.5 0-48 21.5-48 48l0 352c0 26.5 21.5 48 48 48l64 0c26.5 0 48-21.5 48-48l0-352c0-26.5-21.5-48-48-48l-64 0z"/></symbol>
+    <symbol id="icon-rotate-right" viewBox="0 0 512 512"><path d="M488 192l-144 0c-9.7 0-18.5-5.8-22.2-14.8s-1.7-19.3 5.2-26.2l46.7-46.7c-75.3-58.6-184.3-53.3-253.5 15.9-75 75-75 196.5 0 271.5s196.5 75 271.5 0c8.2-8.2 15.5-16.9 21.9-26.1 10.1-14.5 30.1-18 44.6-7.9s18 30.1 7.9 44.6c-8.5 12.2-18.2 23.8-29.1 34.7-100 100-262.1 100-362 0S-25 175 75 75c94.3-94.3 243.7-99.6 344.3-16.2L471 7c6.9-6.9 17.2-8.9 26.2-5.2S512 14.3 512 24l0 144c0 13.3-10.7 24-24 24z"/></symbol>
+    <symbol id="icon-question" viewBox="0 0 320 512"><path d="M64 160c0-53 43-96 96-96s96 43 96 96c0 42.7-27.9 78.9-66.5 91.4-28.4 9.2-61.5 35.3-61.5 76.6l0 24c0 17.7 14.3 32 32 32s32-14.3 32-32l0-24c0-1.7 .6-4.1 3.5-7.3 3-3.3 7.9-6.5 13.7-8.4 64.3-20.7 110.8-81 110.8-152.3 0-88.4-71.6-160-160-160S0 71.6 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm96 352c22.1 0 40-17.9 40-40s-17.9-40-40-40-40 17.9-40 40 17.9 40 40 40z"/></symbol>
+    <symbol id="icon-caret-down" viewBox="0 0 320 512"><path d="M182.6 310.6c-12.5 12.5-32.8 12.5-45.3 0l-96-96c-9.2-9.2-11.9-23-6.9-34.9S51 160 64 160l192 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-96 96z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7l233.4-233.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 448 512"><path d="M136.7 5.9L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-8.7-26.1C306.9-7.2 294.7-16 280.9-16L167.1-16c-13.8 0-26 8.8-30.4 21.9zM416 144L32 144 53.1 467.1C54.7 492.4 75.7 512 101 512L347 512c25.3 0 46.3-19.6 47.9-44.9L416 144z"/></symbol>
+    <symbol id="icon-chart-line" viewBox="0 0 512 512"><path d="M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64L0 400c0 44.2 35.8 80 80 80l400 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 416c-8.8 0-16-7.2-16-16L64 64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7 262.6 153.4c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l73.4-73.4 57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z"/></symbol>
+    <defs><path id="icon-medal" d="M224.3 128L139.7-12.9c-6.5-10.8-20.1-14.7-31.3-9.1L21.8 21.3C9.9 27.2 5.1 41.6 11 53.5L80.6 192.6c-30.1 33.9-48.3 78.5-48.3 127.4 0 106 86 192 192 192s192-86 192-192c0-48.9-18.3-93.5-48.3-127.4L437.6 53.5c5.9-11.9 1.1-26.3-10.7-32.2L340.2-22.1c-11.2-5.6-24.9-1.6-31.3 9.1L224.3 128zm30.8 142.5c1.4 2.8 4 4.7 7 5.1l50.1 7.3c7.7 1.1 10.7 10.5 5.2 16l-36.3 35.4c-2.2 2.2-3.2 5.2-2.7 8.3l8.6 49.9c1.3 7.6-6.7 13.5-13.6 9.9l-44.8-23.6c-2.7-1.4-6-1.4-8.7 0l-44.8 23.6c-6.9 3.6-14.9-2.2-13.6-9.9l8.6-49.9c.5-3-.5-6.1-2.7-8.3l-36.3-35.4c-5.6-5.4-2.5-14.8 5.2-16l50.1-7.3c3-.4 5.7-2.4 7-5.1l22.4-45.4c3.4-7 13.3-7 16.8 0l22.4 45.4z"/></defs>
+  </svg>
+  <main id="layout">
+    <div class="app-bar" id="appBar">
+      <h1 class="app-brand"><span class="brand-mark" aria-hidden="true"></span>PianoLes</h1>
+      <div class="app-actions" id="appActions">
+        <button id="showPracticeData" type="button" aria-haspopup="dialog" aria-controls="practiceData" data-message-aria-label="practice_data" data-message-title="practice_data">
+          <svg class="control-icon" aria-hidden="true"><use href="#icon-chart-line"/></svg>
+        </button>
+        <button id="musicToggle" data-message-title="menu" data-message-aria-label="menu" type="button" aria-haspopup="dialog" aria-controls="musicSidebar" aria-expanded="false"><svg class="control-icon" aria-hidden="true"><use href="#icon-sliders"/></svg></button>
+      </div>
+    </div>
+    <section class="lesson" id="lesson" aria-label="" data-message-aria-label="practice_piece">
+      <div class="track">
+        <div class="track-details">
+          <div class="track-pickers" id="trackPickers">
+            <h2><button id="chooseSong" class="track-picker" type="button" aria-haspopup="dialog" disabled>
+              <span id="title" data-message="choose_a_piece"></span><svg class="control-icon" aria-hidden="true"><use href="#icon-caret-down"/></svg>
+            </button></h2>
+            <button id="choosePhrase" class="track-picker" type="button" aria-haspopup="dialog" hidden>
+              <span id="phraseTitle" data-message="whole_piece"></span><svg class="control-icon" aria-hidden="true"><use href="#icon-caret-down"/></svg>
+            </button>
+          </div>
+          <div class="track-subtitle">
+            <p id="subtitle"></p>
+            <p id="legend" hidden><span class="left-hand" data-message="left"></span> · <span class="right-hand" data-message="right"></span></p>
+          </div>
+          <div id="introReferenceActions" class="intro-reference-actions" hidden>
+            <button id="introReference" type="button" aria-haspopup="dialog" aria-controls="introLessons"></button>
+            <button id="lessonMusicSymbols" type="button" aria-haspopup="dialog" aria-controls="musicSymbols"
+                    data-message-aria-label="music_symbols" data-message-title="music_symbols">
+              <svg class="control-icon" aria-hidden="true"><use href="#icon-music"/></svg>
+            </button>
+          </div>
+          <div class="track-score">
+            <p id="bestScore" hidden></p>
+            <p id="backingLegend" hidden data-message="dark_purple_accompaniment"></p>
+          </div>
+        </div>
+      </div>
+      <div class="progress"><progress id="progress" max="1" value="0" aria-label="" data-message-aria-label="progress"></progress><span id="count"></span></div>
+      <div class="stage"><canvas id="roll" aria-label="" data-message-aria-label="falling_notes_and_piano_keys"></canvas></div>
+      <div class="feedback">
+        <div><span id="note"></span><p id="status" role="status" data-message="ready_to_practise"></p></div>
+        <div class="feedback-end">
+          <span id="heard"></span>
+          <div id="visualBeatRing" role="img" data-message-aria-label="visual_beat_pulse" hidden>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path class="visual-beat-track" d="M32 8 L56 32 L32 56 L8 32 Z"/>
+              <path class="visual-beat-arc" d="M32 8 L56 32 L32 56 L8 32 Z" pathLength="100"/>
+              <g class="visual-beat-markers"></g>
+            </svg>
+            <span class="visual-beat-number" aria-hidden="true">–</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="controls" id="transportControls">
+      <button id="reset" data-message-title="restart" type="button" aria-label="" data-message-aria-label="restart"><svg class="control-icon" aria-hidden="true"><use href="#icon-rotate-right"/></svg></button>
+      <button id="preview" data-message-title="listen" type="button" aria-label="" data-message-aria-label="listen"><svg class="control-icon" aria-hidden="true"><use id="previewIcon" href="#icon-play"/></svg></button>
+      <button id="play" class="primary" type="button" data-message="start_practice"></button>
+    </div>
+  </main>
+  <dialog id="musicSidebar" class="information-dialog settings-dialog" aria-labelledby="settingsTitle">
+    <h2 id="settingsTitle" data-message="menu"></h2>
+    <div class="information-content">
+      <div class="song-settings">
+        <button id="openIntroLessons" type="button" aria-haspopup="dialog" aria-controls="introLessons">
+          <svg class="control-icon" aria-hidden="true"><use href="#icon-book-open"/></svg>
+          <span data-message="intro_lessons"></span>
+        </button>
+        <div class="song-control language-control">
+          <span id="languagePreferenceLabel" data-message="language"></span>
+          <button id="languagePreference" aria-labelledby="languagePreferenceLabel languagePreference" type="button" aria-haspopup="dialog" aria-controls="languageDialog"></button>
+        </div>
+        <div id="tourTempoTarget" class="practice-columns">
+          <div>
+            <div class="song-control">
+              <div class="settings-help-inline">
+                <label for="hands" id="handsLabel" data-message="practice_with"></label>
+                <button class="settings-help-button" type="button" aria-haspopup="dialog" aria-controls="settingsHelp"
+                  data-help-title="practice_with" data-help-message="settings_hint_arrangement">
+                  <svg class="control-icon" aria-hidden="true"><use href="#icon-question"/></svg>
+                </button>
+              </div>
+              <select id="hands"><option value="1" data-message="1_hand"></option><option value="2" data-message="2_hands"></option><option value="full" data-message="all_notes"></option></select>
+            </div>
+          </div>
+          <label class="song-control" for="speed"><span data-message="playback_speed"></span>
+            <select id="speed">
+              <option value="0.25">25%</option>
+              <option value="0.5">50%</option>
+              <option value="1" selected>100%</option>
+              <option value="1.5">150%</option>
+              <option value="2">200%</option>
+              <option value="2.5">250%</option>
+            </select>
+          </label>
+        </div>
+        <div class="song-control practice-input practice-input-control">
+          <div class="settings-help-inline">
+            <span id="practiceInputLabel" data-message="practice_input"></span>
+            <button class="settings-help-button" type="button" aria-haspopup="dialog" aria-controls="settingsHelp"
+              data-help-title="practice_input" data-help-message="settings_hint_input">
+              <svg class="control-icon" aria-hidden="true"><use href="#icon-question"/></svg>
+            </button>
+          </div>
+          <div id="tourInputTarget" class="practice-columns practice-input-buttons" role="group" aria-labelledby="practiceInputLabel">
+            <button id="microphoneInput" type="button" aria-pressed="true"><svg class="control-icon" aria-hidden="true"><use href="#icon-microphone"/></svg><span data-message="microphone"></span></button>
+            <button id="screenInput" type="button" aria-pressed="false"><svg class="control-icon" aria-hidden="true"><use href="#icon-keyboard"/></svg><span data-message="on_screen_keys"></span></button>
+            <button id="midiInput" type="button" aria-pressed="false"><svg class="control-icon" aria-hidden="true"><use href="#icon-keyboard"/></svg><span data-message="midi"></span></button>
+          </div>
+          <p id="midiAvailability" class="hint" role="status" hidden></p>
+          <button id="openInputCheck" type="button" aria-haspopup="dialog" aria-controls="inputCheck" data-message="input_check"></button>
+        </div>
+        <div class="song-control practice-input">
+          <div class="settings-help-inline">
+            <span id="practiceStyleLabel" data-message="practice_mode"></span>
+            <button class="settings-help-button" type="button" aria-haspopup="dialog" aria-controls="settingsHelp"
+              data-help-title="practice_mode" data-help-message="settings_hint_practice">
+              <svg class="control-icon" aria-hidden="true"><use href="#icon-question"/></svg>
+            </button>
+          </div>
+          <div id="tourPracticeTarget" class="practice-style" role="group" aria-labelledby="practiceStyleLabel">
+            <button id="guidedPractice" type="button" aria-pressed="true" data-message="guided_practice"></button>
+            <button id="continuousPractice" type="button" aria-pressed="false" data-message="play_at_tempo"></button>
+          </div>
+        </div>
+        <div class="song-control practice-input">
+          <div class="settings-help-inline">
+            <span id="displayModeLabel" data-message="display"></span>
+            <button class="settings-help-button" type="button" aria-haspopup="dialog" aria-controls="settingsHelp"
+              data-help-title="display" data-help-message="settings_hint_display">
+              <svg class="control-icon" aria-hidden="true"><use href="#icon-question"/></svg>
+            </button>
+          </div>
+          <div id="tourDisplayTarget" class="practice-columns practice-input-buttons" role="group" aria-labelledby="displayModeLabel">
+            <button id="rollMode" type="button" aria-pressed="true" data-message="falling_notes"></button>
+            <button id="sheetMode" type="button" aria-pressed="false" disabled data-message="sheet_music"></button>
+          </div>
+        </div>
+        <label class="note-label-control" id="sheetKeyboardControl" hidden><input id="sheetKeyboard" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span data-message="show_on_screen_keyboard"></span></label>
+        <section class="visual-aids" aria-labelledby="visualAidsTitle">
+          <h2 id="visualAidsTitle" data-message="visual_aids"></h2>
+          <label class="note-label-control"><input id="allVisualAids" type="checkbox" role="switch" autocomplete="off"><span class="switch-track" aria-hidden="true"></span><span data-message="visual_aids_all"></span></label>
+          <div class="display-switches">
+            <div class="settings-help-inline">
+              <label class="note-label-control"><input id="countInEnabled" type="checkbox" role="switch" checked><span class="switch-track" aria-hidden="true"></span><span id="countInLabel" data-message="count_in_before_practice"></span></label>
+              <button class="settings-help-button" type="button" aria-haspopup="dialog" aria-controls="settingsHelp"
+                data-help-title="count_in_before_practice" data-help-message="settings_hint_count_in">
+                <svg class="control-icon" aria-hidden="true"><use href="#icon-question"/></svg>
+              </button>
+            </div>
+            <label class="note-label-control"><input id="visualBeatPulse" type="checkbox" role="switch" autocomplete="off"><span class="switch-track" aria-hidden="true"></span><span data-message="visual_beat_pulse"></span></label>
+            <label class="note-label-control"><input id="noteLabels" type="checkbox" role="switch" checked autocomplete="off"><span class="switch-track" aria-hidden="true"></span><span data-message="visual_aid_note_names"></span></label>
+            <label class="note-label-control"><input id="noteHighlight" type="checkbox" role="switch" autocomplete="off"><span class="switch-track" aria-hidden="true"></span><span data-message="visual_aid_note_highlight"></span></label>
+            <label class="note-label-control"><input id="keyboardFocus" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span data-message="focus_on_practice_notes"></span></label>
+          </div>
+          <div class="song-control practice-input">
+            <div class="settings-help-inline">
+              <span id="fingeringLabel" data-message="fingering_practice"></span>
+              <button class="settings-help-button" id="fingeringInformation" hidden type="button" aria-haspopup="dialog" aria-controls="settingsHelp"
+                data-help-title="fingering_practice" data-help-message="fingering_hint">
+                <svg class="control-icon" aria-hidden="true"><use href="#icon-question"/></svg>
+              </button>
+            </div>
+            <div class="practice-columns practice-input-buttons" id="fingeringChoices" role="group" aria-labelledby="fingeringLabel" aria-describedby="fingeringUnavailable">
+              <button id="fingeringOff" type="button" aria-pressed="true" data-message="fingering_off"></button>
+              <button id="fingeringKey" type="button" aria-pressed="false" data-message="fingering_key"></button>
+              <button id="fingeringAll" type="button" aria-pressed="false" data-message="fingering_all"></button>
+            </div>
+            <p id="fingeringUnavailable" class="hint" data-message="fingering_unavailable"></p>
+          </div>
+        </section>
+        <div class="volume-settings">
+          <div class="settings-help-inline">
+            <label for="backingVolume"><span data-message="accompaniment"></span> <output id="backingVolumeValue" for="backingVolume">100%</output></label>
+            <button class="settings-help-button" type="button" aria-haspopup="dialog" aria-controls="settingsHelp"
+              data-help-title="settings_volume" data-help-message="settings_hint_volume">
+              <svg class="control-icon" aria-hidden="true"><use href="#icon-question"/></svg>
+            </button>
+          </div>
+          <div class="volume-row">
+            <input id="backingVolume" type="range" min="0" max="100" value="100">
+            <button id="backingMute" data-message-title="mute_accompaniment" type="button" aria-label="" aria-pressed="false" data-message-aria-label="mute_accompaniment"><svg class="control-icon speaker-on" aria-hidden="true"><use href="#icon-volume-high"/></svg><svg class="control-icon speaker-muted" aria-hidden="true"><use href="#icon-volume-xmark"/></svg></button>
+          </div>
+          <label for="guideVolume"><span data-message="your_part"></span> <output id="guideVolumeValue" for="guideVolume">100%</output></label>
+          <div class="volume-row">
+            <input id="guideVolume" type="range" min="0" max="100" value="100">
+            <button id="guideMute" data-message-title="mute_your_part" type="button" aria-label="" aria-pressed="false" data-message-aria-label="mute_your_part"><svg class="control-icon speaker-on" aria-hidden="true"><use href="#icon-volume-high"/></svg><svg class="control-icon speaker-muted" aria-hidden="true"><use href="#icon-volume-xmark"/></svg></button>
+          </div>
+          <label for="metronomeVolume"><span data-message="metronome"></span> <output id="metronomeVolumeValue" for="metronomeVolume">50%</output></label>
+          <div class="volume-row">
+            <input id="metronomeVolume" type="range" min="0" max="100" value="50">
+            <button id="metronomeMute" data-message-title="mute_metronome" type="button" aria-label="" aria-pressed="true" data-message-aria-label="mute_metronome"><svg class="control-icon speaker-on" aria-hidden="true"><use href="#icon-volume-high"/></svg><svg class="control-icon speaker-muted" aria-hidden="true"><use href="#icon-volume-xmark"/></svg></button>
+          </div>
+        </div>
+        <div class="settings-information">
+          <button id="showMusicSources" type="button" aria-haspopup="dialog" data-message="music_sources"></button>
+          <button id="showPracticeMethod" type="button" aria-haspopup="dialog" data-message="about_the_practice_method"></button>
+          <button id="showTour" type="button" aria-haspopup="dialog" data-message="getting_started_with_pianoles"></button>
+          <button id="showMusicSymbols" type="button" aria-haspopup="dialog" data-message="music_symbols"></button>
+          <button id="showAbout" type="button" aria-haspopup="dialog" data-message="about"></button>
+        </div>
+      </div>
+    </div>
+    <form method="dialog"><button id="closeSettings" type="submit" autofocus data-message="close"></button></form>
+  </dialog>
+  <dialog id="introInvitation" class="information-dialog compact-information" aria-labelledby="introInvitationTitle">
+    <h2 id="introInvitationTitle" data-message="intro_invite_title"></h2>
+    <div class="information-content"><p id="introInvitationBody" data-message="intro_invite_body"></p></div>
+    <form method="dialog">
+      <button value="later" data-message="intro_invite_later"></button>
+      <button id="introInvitationAccept" value="start" class="primary" data-message="intro_invite_accept"></button>
+    </form>
+  </dialog>
+  <dialog id="introLessons" class="intro-dialog" aria-labelledby="introTitle">
+    <header class="intro-dialog-header">
+      <h2 id="introTitle" tabindex="-1"></h2>
+      <button id="introStepClose" type="button" data-message-aria-label="close" data-message-title="close" hidden>
+        <svg class="control-icon" aria-hidden="true"><use href="#icon-xmark"/></svg>
+      </button>
+    </header>
+    <div id="introBody" class="intro-body"></div>
+    <div id="introActions" class="intro-actions"></div>
+  </dialog>
+  <dialog id="settingsHelp" class="information-dialog compact-information settings-help-dialog" aria-labelledby="settingsHelpTitle">
+    <h2 id="settingsHelpTitle"></h2>
+    <div class="information-content"><p id="settingsHelpText"></p></div>
+    <form method="dialog"><button type="submit" autofocus data-message="close"></button></form>
+  </dialog>
+  <dialog id="inputCheck" class="information-dialog compact-information input-check" aria-labelledby="inputCheckTitle">
+    <h2 id="inputCheckTitle" data-message="input_check"></h2>
+    <div class="information-content">
+      <p id="inputCheckInput" class="input-check-input"></p>
+      <p id="inputCheckNote" class="input-check-note" aria-hidden="true"></p>
+      <p id="inputCheckNotes" class="input-check-notes" aria-live="polite"></p>
+      <p id="inputCheckStatus" role="status"></p>
+      <button id="inputCheckRetry" type="button" data-message="try_again" hidden></button>
+    </div>
+    <form method="dialog"><button id="inputCheckClose" type="submit" autofocus data-message="close"></button></form>
+  </dialog>
+  <dialog id="languageDialog" class="information-dialog compact-information" aria-labelledby="languageTitle">
+    <h2 id="languageTitle" data-message="language"></h2>
+    <div class="language-options">
+      <button type="button" data-language="system" data-message="system_language" aria-pressed="false"></button>
+      <button type="button" data-language="nl" data-message="language_nl" aria-pressed="false"></button>
+      <button type="button" data-language="en" data-message="language_en" aria-pressed="false"></button>
+      <button type="button" data-language="fr" data-message="language_fr" aria-pressed="false"></button>
+      <button type="button" data-language="es" data-message="language_es" aria-pressed="false"></button>
+      <button type="button" data-language="de" data-message="language_de" aria-pressed="false"></button>
+    </div>
+    <p id="languageStatus" role="status"></p>
+    <form method="dialog"><button type="submit" data-message="cancel"></button></form>
+  </dialog>
+  <dialog id="songPicker" class="information-dialog library-dialog" aria-labelledby="songPickerTitle">
+    <div class="library-toolbar">
+      <h2 id="songPickerTitle" tabindex="-1" autofocus data-message="choose_a_piece"></h2>
+      <label class="library-search"><span data-message="search"></span>
+        <input id="songSearch" type="search" placeholder="" autocomplete="off" data-message-placeholder="title_or_composer">
+      </label>
+    </div>
+    <div id="songResults" class="library-results"></div>
+    <p id="songResultStatus" role="status" hidden data-message="no_pieces_found"></p>
+    <div class="library-actions">
+      <label class="file-control"><svg class="control-icon" aria-hidden="true"><use href="#icon-file-arrow-up"/></svg><span data-message="import_audio"></span><input id="file" type="file" accept="audio/mpeg,audio/mp3,audio/x-mp3,audio/wav,audio/wave,audio/x-wav,audio/vnd.wave,audio/midi,audio/mid,audio/x-midi,audio/sp-midi,application/x-midi"></label>
+      <form method="dialog"><button type="submit" data-message="close"></button></form>
+    </div>
+  </dialog>
+  <dialog id="phrasePicker" class="information-dialog library-dialog" aria-labelledby="phrasePickerTitle">
+    <h2 id="phrasePickerTitle" data-message="choose_a_practice_phrase"></h2>
+    <div id="phraseResults" class="library-results"></div>
+    <label class="song-control" id="phrasePartControl" for="phrasePart" hidden><span data-message="practice_with"></span>
+      <select id="phrasePart">
+        <option value="right" data-message="right_hand_melody"></option>
+        <option value="left" data-message="left_hand_bass"></option>
+        <option value="both" data-message="both_hands"></option>
+      </select>
+    </label>
+    <div id="passageControls" class="passage-controls" hidden>
+      <div class="practice-columns">
+        <label class="song-control" for="passageFirst"><span data-message="passage_first"></span><select id="passageFirst"></select></label>
+        <label class="song-control" for="passageLast"><span data-message="passage_last"></span><select id="passageLast"></select></label>
+      </div>
+      <label class="note-label-control">
+        <input id="passageRepeat" type="checkbox" role="switch" checked autocomplete="off">
+        <span class="switch-track" aria-hidden="true"></span><span data-message="passage_repeat"></span>
+      </label>
+      <p id="passageStatus" role="status"></p>
+    </div>
+    <label class="note-label-control" id="phraseFingeringControl" hidden>
+      <input id="phraseFingering" type="checkbox" role="switch" autocomplete="off">
+      <span class="switch-track" aria-hidden="true"></span><span data-message="fingering_practice"></span>
+    </label>
+    <form method="dialog" class="library-actions">
+      <button type="submit" data-message="cancel"></button><button id="applyPhrase" class="primary" type="button" data-message="apply"></button>
+    </form>
+  </dialog>
+  <dialog id="practiceData" class="information-dialog compact-information" aria-labelledby="practiceDataTitle">
+    <header class="practice-data-heading">
+      <h2 id="practiceDataTitle" data-message="practice_data"></h2>
+      <button id="openPracticeBadges" type="button" aria-haspopup="dialog" aria-controls="practiceBadges"
+              data-message-aria-label="practice_badges" data-message-title="practice_badges">
+        <svg class="badge-action-icon" viewBox="0 -24 448 536" aria-hidden="true"><use href="#icon-medal"/></svg>
+      </button>
+      <button id="openPracticeRecords" type="button" aria-haspopup="dialog" data-message-aria-label="progress_open_records" data-message-title="progress_open_records">
+        <svg class="records-medals" viewBox="0 0 54 34" aria-hidden="true">
+          <use href="#icon-medal" transform="translate(2 7) scale(.05)" fill="#dbe1ef"/>
+          <use href="#icon-medal" transform="translate(29 7) scale(.05)" fill="#d79972"/>
+          <use href="#icon-medal" transform="translate(14.5 2) scale(.056)" fill="none" stroke="#232534" stroke-width="26" stroke-linejoin="round"/>
+          <use href="#icon-medal" transform="translate(14.5 2) scale(.056)" fill="#f2c879"/>
+        </svg>
+      </button>
+    </header>
+    <div class="information-content" tabindex="0">
+      <div id="practiceProgressContent" aria-live="polite"></div>
+    </div>
+    <form method="dialog" class="practice-data-actions">
+      <p id="practiceDataStatus" role="status"></p>
+      <label class="backup-music-option"><input id="includeBackupMusic" type="checkbox"> <span data-message="backup_include_music"></span></label>
+      <div class="practice-backup-actions">
+        <button id="exportPracticeData" type="button" data-message="export"></button>
+        <button id="choosePracticeImport" type="button" data-message="choose_a_file_to_import"></button>
+        <input id="practiceDataFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <button type="submit" data-message="close" autofocus></button>
+    </form>
+  </dialog>
+  <dialog id="practiceRecords" class="information-dialog compact-information" aria-labelledby="practiceRecordsTitle">
+    <h2 id="practiceRecordsTitle" data-message="progress_records"></h2>
+    <div class="information-content" tabindex="0">
+      <div id="practiceRecordsContent" class="progress-card" aria-live="polite"></div>
+    </div>
+    <form method="dialog"><button type="submit" data-message="close" autofocus></button></form>
+  </dialog>
+  <dialog id="practiceBadges" class="information-dialog" aria-labelledby="practiceBadgesTitle">
+    <h2 id="practiceBadgesTitle" data-message="practice_badges"></h2>
+    <div class="information-content" tabindex="0">
+      <ul id="practiceBadgeGrid" class="badge-grid" role="list"></ul>
+    </div>
+    <form method="dialog"><button type="submit" data-message="close" autofocus></button></form>
+  </dialog>
+  <dialog id="practiceImport" class="information-dialog compact-information" aria-labelledby="practiceImportTitle">
+    <h2 id="practiceImportTitle" data-message="import_practice_data"></h2>
+    <div class="information-content">
+      <p id="practiceImportStatus" role="status"></p>
+      <button id="confirmPracticeImport" type="button" hidden data-message="import"></button>
+    </div>
+    <form method="dialog"><button type="submit" autofocus>OK</button></form>
+  </dialog>
+  <dialog id="musicSymbols" class="information-dialog" aria-labelledby="musicSymbolsTitle">
+    <h2 id="musicSymbolsTitle" data-message="music_symbols"></h2>
+    <div id="musicSymbolsContent" class="information-content music-symbols-content" tabindex="0"></div>
+    <form method="dialog"><button type="submit" data-message="close"></button></form>
+  </dialog>
+  <dialog id="musicSources" class="information-dialog" aria-labelledby="musicSourcesTitle">
+    <h2 id="musicSourcesTitle" data-message="music_sources"></h2>
+    <div id="musicSourcesContent" class="information-content" tabindex="0" role="region"
+         aria-labelledby="musicSourcesTitle"></div>
+    <form method="dialog"><button type="submit" autofocus>OK</button></form>
+  </dialog>
+  <dialog id="practiceMethod" class="information-dialog" aria-labelledby="practiceMethodTitle">
+    <h2 id="practiceMethodTitle" data-message="about_the_practice_method"></h2>
+    <div class="information-content" tabindex="0" role="region" aria-labelledby="practiceMethodTitle" data-message-html="practice_background"></div>
+    <form method="dialog"><button type="submit" autofocus>OK</button></form>
+  </dialog>
+  <dialog id="lessonTour" class="tour-dialog" aria-label="" data-message-aria-label="getting_started_with_pianoles">
+    <div id="tourSpotlight" aria-hidden="true"></div>
+    <div id="tourCard" class="tour-card">
+      <div class="tour-step" aria-live="polite" aria-atomic="true">
+        <div class="tour-top">
+          <p id="tourProgress"></p>
+          <button id="tourSkip" type="button" data-message-aria-label="skip" data-message-title="skip"><svg class="control-icon" aria-hidden="true"><use href="#icon-xmark"/></svg></button>
+        </div>
+        <div class="tour-heading">
+          <svg class="control-icon" aria-hidden="true"><use id="tourIcon"/></svg>
+          <h2 id="tourTitle" tabindex="-1"></h2>
+        </div>
+        <p id="tourDescription"></p>
+      </div>
+      <button id="tourLessons" type="button" aria-haspopup="dialog" aria-controls="introLessons" hidden>
+        <svg class="control-icon" aria-hidden="true"><use href="#icon-book-open"/></svg>
+        <span data-message="intro_lessons"></span>
+      </button>
+      <div class="tour-actions">
+        <button id="tourBack" type="button" disabled data-message="back"></button>
+        <button id="tourNext" class="primary" type="button" data-message="next"></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="about" class="information-dialog compact-information" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle" data-message="about"></h2>
+    <div class="information-content" tabindex="0" role="region" aria-labelledby="aboutTitle">
+      <p><strong>PianoLes <span id="aboutVersion"></span></strong> · <span data-message="build_id"></span> <code id="aboutBuildId"></code></p>
+      <p data-message="about_idea_credit"></p>
+      <p>© <span id="copyrightYear"></span> · Alex van Niel</p>
+      <p data-message="written_with_ai_assistance"></p>
+      <p data-message-html="license_icon_credit_web"></p>
+      <p data-message-html="license_notation_credit_web"></p>
+      <div id="aboutPrivacy" class="about-privacy"></div>
+    </div>
+    <form method="dialog"><button type="submit" autofocus>OK</button></form>
+  </dialog>
+  <div id="countIn" class="count-in" aria-hidden="true" hidden>
+    <div><span data-message="count_in"></span><strong id="countInNumber">3</strong></div>
+  </div>
+  <dialog id="pauseResult" aria-labelledby="pauseTitle">
+    <h2 id="pauseTitle" data-message="interim_analysis"></h2>
+    <p id="pauseSummary"></p>
+    <form method="dialog"><button type="submit" autofocus>OK</button></form>
+  </dialog>
+  <dialog id="badgeNotice" class="information-dialog compact-information badge-notice" aria-labelledby="badgeNoticeTitle">
+    <h2 id="badgeNoticeTitle"></h2>
+    <p data-message="badges_from_earlier_practice"></p>
+    <div class="historical-badge-list"></div>
+    <form method="dialog"><button type="submit" data-message="close"></button></form>
+  </dialog>
+  <dialog id="performanceResult" aria-labelledby="performanceTitle">
+    <div class="result-content">
+      <h2 id="performanceTitle" data-message="play_at_tempo_result"></h2>
+      <p id="performanceMedal" hidden aria-hidden="true"></p>
+      <p id="performanceScore"></p>
+      <p id="performanceRecord" hidden data-message="new_record"></p>
+      <p id="performanceSummary"></p>
+      <button id="performanceAdaptive" type="button" class="primary adaptive-result" hidden></button>
+      <form method="dialog"><button type="submit" data-message="close"></button></form>
+    </div>
+  </dialog>
+  <dialog id="practiceResult" aria-labelledby="resultTitle">
+    <div class="result-content">
+      <h2 id="resultTitle" data-message="practice_result"></h2>
+      <p id="resultMedal" hidden aria-hidden="true"></p>
+      <p id="resultScore"></p>
+      <p id="resultRecord" hidden data-message="new_record"></p>
+      <p id="guidedSummary"></p>
+      <button id="guidedAdaptive" type="button" class="primary adaptive-result" hidden></button>
+      <form method="dialog">
+        <button type="submit" autofocus>OK</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
