@@ -212,7 +212,7 @@ final class NativeBadgeNotices {
         surface.setOrientation(GradientDrawable.Orientation.TL_BR);
         surface.setStroke(LessonStyle.dp(context, 2), EDGE);
         tile.setBackground(surface);
-        ImageView image = NativeIntroLessons.createImage(context, definition.optString("image"));
+        ImageView image = NativeIntroElements.createImage(context, definition.optString("image"));
         int imageSize = LessonStyle.dp(context, imageWidth);
         if (image != null) {
             image.setBackground(LessonStyle.surface(context, PAPER, 0, 7));

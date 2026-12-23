@@ -1162,7 +1162,7 @@ export function startLesson() {
         await toggle();
       }
     },
-    /** Load local history for course medals, including imported attempts. */ () => history.exportAttempts());
+    /** Load local history for course medals, including imported attempts. */ () => history.exportAttempts(), getContext);
   const { openAdaptive, openIntroExercise } = bindLessonLibrary({
     ui, preferences, getContext, setLesson, reset, pause: pauseLesson,
     /** Return the score currently owned by the lesson controller. */

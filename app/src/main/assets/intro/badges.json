@@ -5,6 +5,7 @@
   {"id":"reading-staff","fromLesson":11,"throughLesson":14,"title":"badge_staff_title","image":"badge-reading-staff","color":"#b3a5f8"},
   {"id":"reading-symbols","fromLesson":11,"throughLesson":17,"title":"badge_symbols_title","image":"badge-reading-symbols","color":"#ffcd70"},
   {"id":"reading-score","fromLesson":11,"throughLesson":20,"title":"badge_score_title","image":"badge-reading-score","color":"#8ae0ce"},
+  {"id":"understand-music","fromLesson":21,"throughLesson":28,"title":"badge_understand_title","image":"badge-understand-music","color":"#9db6ff"},
   {"id":"first-piece","title":"badge_first_piece","image":"badge-first-piece","color":"#ffcd70","percent":50},
   {"id":"steady-beat","title":"badge_steady_beat","image":"badge-steady-beat","color":"#b3a5f8","percent":90,"minimumNotes":24},
   {"id":"three-scales","title":"badge_three_scales","image":"badge-three-scales","color":"#8ae0ce","percent":75,"pieces":["c-major-scale-left","c-major-scale-right","g-major-scale-left","g-major-scale-right","f-major-scale-left","f-major-scale-right"]},

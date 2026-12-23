@@ -3,13 +3,10 @@ package nl.pianoles.nativepreview;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.graphics.BitmapFactory;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.media.MediaPlayer;
 import android.os.Handler;
 import android.os.Looper;
-import android.content.res.AssetFileDescriptor;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,7 +23,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -54,15 +50,15 @@ final class NativeIntroLessons {
     private static final int BLOCK_HEADING_MARGIN_DP = 20;
     private static final int SECTION_HEADING_MARGIN_DP = 11;
     private static final int BLOCK_HEADING_DIVIDER_GAP_DP = 6;
-    private static final int PAPER = 0xfffaf4eb;
-    private static final int PLUM = 0xff581742;
-    private static final int INK = 0xff321e30;
-    private static final int BORDER = 0xffd9c7d6;
+    private static final int PAPER = NativeIntroElements.PAPER;
+    private static final int PLUM = NativeIntroElements.PLUM;
+    private static final int INK = NativeIntroElements.INK;
+    private static final int BORDER = NativeIntroElements.BORDER;
     private static final int CARD = 0xfff0e5ed;
     private static final int COMPLETION_WIDTH_DP = 44;
     private static final int CHECK_SIZE_DP = 16;
     private static final int MEDAL_WIDTH_DP = 22;
-    private static final int BUTTON_RADIUS_DP = 14;
+    private static final int BUTTON_RADIUS_DP = NativeIntroElements.BUTTON_RADIUS_DP;
     private static final int BUTTON_PADDING_DP = 11;
     private static final int CLOSE_MIN_WIDTH_DP = 120;
     private static final int BADGE_WIDTH_DP = 108;
@@ -75,6 +71,8 @@ final class NativeIntroLessons {
     private final BiConsumer<String, Boolean> openExercise;
     private final SharedPreferences progress;
     private final Executor historyExecutor;
+    private final NativeIntroElements elements;
+    private final NativeCourseAssignments assignments;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final List<Lesson> lessons = new ArrayList<>();
     private PianoLesDialog dialog;
@@ -83,7 +81,6 @@ final class NativeIntroLessons {
     private String activeLesson;
     private LinearLayout body;
     private LinearLayout footer;
-    private MediaPlayer example;
     private int readingAttempt;
 
     /**
@@ -97,6 +94,8 @@ final class NativeIntroLessons {
         this.openExercise = openExercise;
         this.historyExecutor = historyExecutor;
         progress = NativeIntroProgress.storage(context);
+        elements = new NativeIntroElements(context);
+        assignments = new NativeCourseAssignments(context, elements);
     }
 
     /**
@@ -205,9 +204,9 @@ final class NativeIntroLessons {
         Lesson recommendation = review;
         createDialog();
         prepare(checkpoint.title);
-        addLabel(body, timedErrors ? "intro_retry_timing" : "intro_retry_" + id, 16, false);
-        addButton(footer, "intro_retry_now", true, () -> launch(checkpoint, continuous));
-        addButton(footer, "intro_retry_review", false, () -> step(recommendation, 0));
+        elements.addLabel(body, timedErrors ? "intro_retry_timing" : "intro_retry_" + id, 16, false);
+        elements.addButton(footer, "intro_retry_now", true, () -> launch(checkpoint, continuous));
+        elements.addButton(footer, "intro_retry_review", false, () -> step(recommendation, 0));
         addCloseButton();
         dialog.show();
     }
@@ -240,21 +239,21 @@ final class NativeIntroLessons {
         if (song.course != null && song.course.has("lessonNumber")) {
             JSONObject instruction = song.course.optJSONArray("steps").optJSONObject(0);
             prepare(instruction.optString("title"));
-            addImage(body, instruction.optString("image"));
-            addLabel(body, instruction.optString("body"), 16, false);
+            elements.addImage(body, instruction.optString("image"));
+            elements.addLabel(body, instruction.optString("body"), 16, false);
         } else if ("intro-first-melody".equals(song.id)) {
             prepare("intro_review_fingers");
-            addImage(body, "fingers");
-            addLabel(body, "intro_fingers_body", 16, false);
+            elements.addImage(body, "fingers");
+            elements.addLabel(body, "intro_fingers_body", 16, false);
         } else {
             prepare("intro_review_posture");
-            addImage(body, "posture");
-            addLabel(body, "intro_sit_body", 16, false);
-            addLabel(body, "intro_shoulders_body", 16, false);
-            addImage(body, "feet");
-            addLabel(body, "intro_feet_body", 16, false);
-            addImage(body, "hand");
-            addLabel(body, "intro_hand_body", 16, false);
+            elements.addImage(body, "posture");
+            elements.addLabel(body, "intro_sit_body", 16, false);
+            elements.addLabel(body, "intro_shoulders_body", 16, false);
+            elements.addImage(body, "feet");
+            elements.addLabel(body, "intro_feet_body", 16, false);
+            elements.addImage(body, "hand");
+            elements.addLabel(body, "intro_hand_body", 16, false);
         }
         addCloseButton();
         dialog.show();
@@ -262,13 +261,13 @@ final class NativeIntroLessons {
 
     /** Create the same course window for the overview, steps and quick references. */
     private void createDialog() {
-        body = column();
-        footer = column();
+        body = elements.column();
+        footer = elements.column();
         ScrollView scroll = (ScrollView) LayoutInflater.from(context)
                 .inflate(R.layout.intro_scroll_view, null);
         dialog = new PianoLesDialog(context, "", body, false, Gravity.START, scroll);
         dialog.setOnDismissListener(closed -> {
-            if (dialog == closed) stopExample();
+            if (dialog == closed) assignments.stop();
         });
         stepClose = dialog.addHeaderAction(R.drawable.native_icon_xmark, Translations.text("close"),
                 48, this::closeStep);
@@ -295,7 +294,7 @@ final class NativeIntroLessons {
 
     /** Dismiss the course window when its activity is destroyed or a score is opened. */
     void dismiss() {
-        stopExample();
+        assignments.stop();
         if (dialog != null) dialog.dismiss();
         if (invitation != null) invitation.dismiss();
     }
@@ -339,7 +338,7 @@ final class NativeIntroLessons {
             parsed.add(new Lesson(item.getString("id"), item.getString("title"),
                     item.optString("blockHeading"), item.optString("sectionHeading"),
                     item.has("seconds"), item.optBoolean("requireAllChecks"), item.getJSONArray("steps"),
-                    item.optJSONArray("checks"), item.optJSONArray("preparations")));
+                    item.optJSONArray("checks"), item.optJSONArray("preparations"), item.optBoolean("chordInput")));
         }
         lessons.addAll(parsed);
     }
@@ -355,10 +354,10 @@ final class NativeIntroLessons {
      */
     private void overview(String message) {
         prepare("intro_lessons");
-        if (message != null) addLabel(body, message, 16, false).setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        if (message != null) elements.addLabel(body, message, 16, false).setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         Lesson next = null;
         String closedLesson = progress.getString(CLOSED_LESSON_KEY, "");
-        LinearLayout card = column();
+        LinearLayout card = elements.column();
         int padding = LessonStyle.dp(context, 14);
         JSONObject earnedBadge = NativeBadges.latestCourseBadge(context);
         for (Lesson lesson : lessons) {
@@ -374,22 +373,22 @@ final class NativeIntroLessons {
         TextView cardTitle;
         if (next != null) {
             Lesson featured = next;
-            cardTitle = addLabel(card, featured.title, 24, true);
-            addImage(card, featured.steps.optJSONObject(0).optString("image"));
-            addLabel(card, featured.title + "_hint", 16, false);
-            addButton(card, progress.contains(NativeIntroProgress.stepKey(featured.id)) ? "intro_continue" : "intro_start",
+            cardTitle = elements.addLabel(card, featured.title, 24, true);
+            elements.addImage(card, featured.steps.optJSONObject(0).optString("image"));
+            elements.addLabel(card, featured.title + "_hint", 16, false);
+            elements.addButton(card, progress.contains(NativeIntroProgress.stepKey(featured.id)) ? "intro_continue" : "intro_start",
                     true, () -> resume(featured));
         } else {
-            cardTitle = addLabel(card, "intro_course_done", 24, true);
-            addImage(card, "posture");
-            addLabel(card, "intro_course_return", 16, false);
+            cardTitle = elements.addLabel(card, "intro_course_done", 24, true);
+            elements.addImage(card, "posture");
+            elements.addLabel(card, "intro_course_return", 16, false);
         }
         if (!lessons.isEmpty()) {
             if (earnedBadge != null) {
                 cardTitle.setPaddingRelative(0, 0, LessonStyle.dp(context, BADGE_TITLE_INSET_DP), 0);
-                add(body, withBadge(card, earnedBadge));
+                elements.add(body, withBadge(card, earnedBadge));
             } else {
-                add(body, card);
+                elements.add(body, card);
             }
         }
         CompletableFuture<Map<String, Integer>> best = CompletableFuture.supplyAsync(this::bestExerciseScores, historyExecutor);
@@ -397,7 +396,7 @@ final class NativeIntroLessons {
             Lesson lesson = lessons.get(index);
             if (!lesson.blockHeading.isEmpty()) addOverviewHeading(lesson.blockHeading, true);
             if (!lesson.sectionHeading.isEmpty()) addOverviewHeading(lesson.sectionHeading, false);
-            add(body, lessonAction(lesson, index + 1, best));
+            elements.add(body, lessonAction(lesson, index + 1, best));
         }
         addCloseButton();
     }
@@ -440,7 +439,7 @@ final class NativeIntroLessons {
         String numberText = Translations.text("intro_lesson_number", number);
         String description = numberText + " · " + title;
         FrameLayout row = new FrameLayout(context);
-        Button button = action(title, false, () -> {
+        Button button = elements.action(title, false, () -> {
             if (lesson.id.equals(progress.getString(CLOSED_LESSON_KEY, ""))) resume(lesson);
             else step(lesson, 0);
         });
@@ -484,13 +483,13 @@ final class NativeIntroLessons {
      */
     private FrameLayout withBadge(LinearLayout card, JSONObject definition) {
         FrameLayout overlay = new FrameLayout(context);
-        LinearLayout badge = column();
+        LinearLayout badge = elements.column();
         int padding = LessonStyle.dp(context, 9);
         GradientDrawable surface = LessonStyle.surface(context, BADGE_LIGHT, 0, BUTTON_RADIUS_DP);
         FrameLayout.LayoutParams placement = new FrameLayout.LayoutParams(
                 LessonStyle.dp(context, BADGE_WIDTH_DP), -2, Gravity.TOP | Gravity.END);
         TextView label = LessonStyle.label(context, Translations.text(definition.optString("title")), 12, PLUM, true);
-        ImageView keys = createImage(context, definition.optString("image"));
+        ImageView keys = NativeIntroElements.createImage(context, definition.optString("image"));
         overlay.addView(card, new FrameLayout.LayoutParams(-1, -2));
         surface.setOrientation(GradientDrawable.Orientation.TL_BR);
         surface.setColors(new int[]{BADGE_LIGHT, BADGE_DARK});
@@ -515,7 +514,7 @@ final class NativeIntroLessons {
 
     /** Add a centered Close button that grows to fit its localized label. */
     private void addCloseButton() {
-        Button close = action(Translations.text("close"), false, this::dismiss);
+        Button close = elements.action(Translations.text("close"), false, this::dismiss);
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-2, -2);
         close.setMinWidth(LessonStyle.dp(context, CLOSE_MIN_WIDTH_DP));
         size.gravity = Gravity.CENTER_HORIZONTAL;
@@ -545,62 +544,70 @@ final class NativeIntroLessons {
         activeLesson = lesson.id;
         stepClose.setVisibility(android.view.View.VISIBLE);
         NativeIntroProgress.saveStep(progress, lesson.id, index);
-        add(body, LessonStyle.label(context, Translations.text("intro_step", index + 1, lesson.steps.length()),
+        elements.add(body, LessonStyle.label(context, Translations.text("intro_step", index + 1, lesson.steps.length()),
                 14, PLUM, true));
-        addLabel(body, item.optString("title"), 27, true);
+        elements.addLabel(body, item.optString("title"), 27, true);
         boolean last = index == lesson.steps.length() - 1;
         String interaction = item.optString("interaction");
         if (item.has("image") && !"find-c".equals(interaction)) {
-            addImage(body, item.optString("image"), item.optString("alt"));
+            elements.addImage(body, item.optString("image"), item.optString("alt"));
         }
-        addLabel(body, item.optString("body"), 16, false);
-        if (item.has("note")) addLabel(body, item.optString("note"), 16, false);
+        elements.addLabel(body, item.optString("body"), 16, false);
+        if (item.has("note")) elements.addLabel(body, item.optString("note"), 16, false);
+        if (last && lesson.chordInput) elements.addLabel(body, "course_chord_input", 16, false);
         if ("find-c".equals(interaction) || "staff-key".equals(interaction)) {
-            Button next = action(Translations.text("intro_next"), true, () -> step(lesson, index + 1));
+            Button next = elements.action(Translations.text("intro_next"), true, () -> step(lesson, index + 1));
             next.setEnabled(false);
             next.setAlpha(.5f);
             int staffKey = item.optInt("key", -1);
             String prompt = staffKey < 0 ? Translations.text("intro_c_find_pair") : "";
             TextView feedback = LessonStyle.label(context, prompt, 16, INK, false);
             feedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-            add(body, new NativeIntroCKeyboard(context, feedback, () -> {
+            elements.add(body, new NativeIntroCKeyboard(context, feedback, () -> {
                 next.setEnabled(true);
                 next.setAlpha(1);
             }, staffKey).create());
-            add(body, feedback);
-            add(footer, next);
-        } else if ("quiz".equals(interaction)) {
-            addQuestion(lesson, index, item);
+            elements.add(body, feedback);
+            elements.add(footer, next);
+        } else if ("quiz".equals(interaction) || "keys".equals(interaction)) {
+            Button next = elements.action(Translations.text("intro_next"), true, () -> step(lesson, index + 1));
+            next.setEnabled(false);
+            next.setAlpha(.5f);
+            elements.add(footer, next);
+            assignments.show(body, item, () -> {
+                next.setEnabled(true);
+                next.setAlpha(1);
+            });
         } else if ("ready-c".equals(interaction)) {
-            addButton(footer, "intro_c_ready", true, () -> launch(lesson, false));
+            elements.addButton(footer, "intro_c_ready", true, () -> launch(lesson, false));
         } else {
-            if (!last) addButton(footer, "intro_next", true, () -> step(lesson, index + 1));
+            if (!last) elements.addButton(footer, "intro_next", true, () -> step(lesson, index + 1));
             else if (lesson.exercise) {
                 if (lesson.preparations != null) {
                     for (int part = 0; part < lesson.preparations.length(); part++) {
                         JSONObject track = lesson.preparations.optJSONObject(part);
-                        addButton(body, track.optString("label"), false, () -> {
+                        elements.addButton(body, track.optString("label"), false, () -> {
                             dismiss();
                             openExercise.accept(track.optString("id"), false);
                         });
                     }
                 }
-                addLabel(body, "intro_practice_help", 15, false);
+                elements.addLabel(body, "intro_practice_help", 15, false);
                 boolean assessmentNext = progress.getBoolean(REHEARSAL_KEY + lesson.id, false);
-                addButton(footer, "intro_play_along", !assessmentNext, () -> launch(lesson, false));
+                elements.addButton(footer, "intro_play_along", !assessmentNext, () -> launch(lesson, false));
                 String assessmentLabel = lesson.checks == null ? "intro_play_solo" : "intro_sight_start";
-                Button assessment = action(Translations.text(assessmentLabel), assessmentNext, () -> launch(lesson, true));
+                Button assessment = elements.action(Translations.text(assessmentLabel), assessmentNext, () -> launch(lesson, true));
                 if (lesson.checks != null && !assessmentNext) {
                     assessment.setEnabled(false);
                     assessment.setAlpha(.5f);
                 }
-                add(footer, assessment);
-            } else addButton(footer, "intro_finish", true, () -> {
+                elements.add(footer, assessment);
+            } else elements.addButton(footer, "intro_finish", true, () -> {
                 complete(context, lesson.id);
                 overview();
             });
         }
-        addButton(footer, "intro_back", false, () -> {
+        elements.addButton(footer, "intro_back", false, () -> {
             if (index > 0) step(lesson, index - 1);
             else overview();
         });
@@ -629,180 +636,17 @@ final class NativeIntroLessons {
     }
 
     /**
-     * Add the shared lesson question, optional comparison audio and answer feedback.
-     * @param lesson course lesson owning the question
-     * @param index zero-based step index
-     * @param item shared question data
-     */
-    private void addQuestion(Lesson lesson, int index, JSONObject item) {
-        JSONArray samples = item.optJSONArray("examples");
-        JSONArray choices = item.optJSONArray("choices");
-        int answer = item.optInt("correct");
-        Button next = action(Translations.text("intro_next"), true, () -> step(lesson, index + 1));
-        TextView feedback = LessonStyle.label(context, "", 16, INK, false);
-        next.setEnabled(false);
-        next.setAlpha(.5f);
-        feedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        if (samples != null) {
-            for (int option = 0; option < samples.length(); option++) {
-                String sample = samples.optString(option);
-                addButton(body, option == 0 ? "intro_audio_a" : "intro_audio_b", false, () -> playExample(sample));
-            }
-        }
-        for (int option = 0; option < choices.length(); option++) {
-            boolean correct = option == answer;
-            addButton(body, choices.optString(option), false, () -> {
-                feedback.setText(Translations.text(correct ? "intro_answer_right" : "intro_answer_retry"));
-                if (correct) {
-                    next.setEnabled(true);
-                    next.setAlpha(1);
-                }
-            });
-        }
-        add(body, feedback);
-        add(footer, next);
-    }
-
-    /**
-     * Play a short offline WAV example and release it when the question closes.
-     * @param sample basename of the bundled audio file
-     */
-    private void playExample(String sample) {
-        stopExample();
-        try (AssetFileDescriptor asset = context.getAssets().openFd("intro/" + sample + ".wav")) {
-            example = new MediaPlayer();
-            example.setDataSource(asset.getFileDescriptor(), asset.getStartOffset(), asset.getLength());
-            example.setOnPreparedListener(MediaPlayer::start);
-            example.prepareAsync();
-        } catch (IOException | IllegalStateException error) {
-            stopExample();
-        }
-    }
-
-    /** Release the example when changing questions, leaving the course, or starting practice. */
-    private void stopExample() {
-        if (example != null) example.release();
-        example = null;
-    }
-
-    /**
      * Replace the previous screen contents and reset its scroll position.
      * @param title localized heading key
      */
     private void prepare(String title) {
         activeLesson = null;
         stepClose.setVisibility(android.view.View.GONE);
-        stopExample();
+        assignments.stop();
         dialog.styleIntro(Translations.text(title), PAPER, INK);
         body.removeAllViews();
         footer.removeAllViews();
         if (body.getParent() instanceof ScrollView) ((ScrollView) body.getParent()).scrollTo(0, 0);
-    }
-
-    /** @return an empty vertical layout for course content */
-    private LinearLayout column() {
-        LinearLayout layout = new LinearLayout(context);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        return layout;
-    }
-
-    /**
-     * Add one full-width item with breathing room below it.
-     * @param parent target column
-     * @param view item to append
-     */
-    private void add(LinearLayout parent, android.view.View view) {
-        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-1, -2);
-        size.bottomMargin = LessonStyle.dp(context, 9);
-        parent.addView(view, size);
-    }
-
-    /**
-     * Append an instructional title or paragraph.
-     * @param parent target column
-     * @param key shared translation key
-     * @param size text size in sp
-     * @param bold whether the text is a heading
-     * @return the label added to the course column
-     */
-    private TextView addLabel(LinearLayout parent, String key, int size, boolean bold) {
-        TextView label = LessonStyle.label(context, Translations.text(key), size, INK, bold);
-        if (bold && android.os.Build.VERSION.SDK_INT >= 28) label.setAccessibilityHeading(true);
-        add(parent, label);
-        return label;
-    }
-
-    /**
-     * Present a bundled image at its original aspect ratio. The adjacent text describes the instruction.
-     * @param parent target column
-     * @param name shared image asset basename
-     */
-    private void addImage(LinearLayout parent, String name) {
-        addImage(parent, name, "");
-    }
-
-    /**
-     * Present a bundled illustration with an optional accessible description.
-     * @param parent target column
-     * @param name shared image asset basename
-     * @param alt localized description key, or empty for a decorative illustration
-     */
-    private void addImage(LinearLayout parent, String name, String alt) {
-        ImageView image = createImage(context, name);
-        if (image == null) return;
-        if (!alt.isEmpty()) {
-            image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
-            image.setContentDescription(Translations.text(alt));
-        }
-        add(parent, image);
-    }
-
-    /**
-     * Decode a decorative course image while preserving its original aspect ratio.
-     * @param context activity that owns the image view and bundled illustrations
-     * @param name shared image asset basename
-     * @return image view or null when the illustration cannot be loaded
-     */
-    static ImageView createImage(Context context, String name) {
-        try (InputStream stream = context.getAssets().open("intro/" + name + ".webp")) {
-            ImageView image = new ImageView(context);
-            image.setImageBitmap(BitmapFactory.decodeStream(stream));
-            image.setAdjustViewBounds(true);
-            image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            image.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            return image;
-        } catch (IOException ignored) {
-            return null;
-        }
-    }
-
-    /**
-     * Append a localized course action.
-     * @param parent target column
-     * @param key translation key for the visible action
-     * @param primary whether this is the current step's main action
-     * @param run action to execute on a click
-     */
-    private void addButton(LinearLayout parent, String key, boolean primary, Runnable run) {
-        add(parent, action(Translations.text(key), primary, run));
-    }
-
-    /**
-     * Style an Android button to match the warm course screens.
-     * @param label visible localized label
-     * @param primary whether to use the solid accent background
-     * @param run action receiving the click
-     * @return accessible button with a full-width touch area
-     */
-    private Button action(String label, boolean primary, Runnable run) {
-        Button button = LessonStyle.button(context, label, primary);
-        button.setTextColor(primary ? 0xffffffff : PLUM);
-        button.setTextSize(15);
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22581742),
-                LessonStyle.surface(context, primary ? PLUM : PAPER, primary ? 0 : BORDER,
-                        BUTTON_RADIUS_DP), null));
-        button.setOnClickListener(view -> run.run());
-        return button;
     }
 
     /**
@@ -909,6 +753,7 @@ final class NativeIntroLessons {
         final boolean requireAllChecks;
         final JSONArray checks;
         final JSONArray preparations;
+        final boolean chordInput;
 
         /**
          * Store course content from the shared catalog.
@@ -921,9 +766,11 @@ final class NativeIntroLessons {
          * @param requireAllChecks whether every independent check must pass
          * @param checks optional independent reading checks
          * @param preparations optional single-hand rehearsal scores
+         * @param chordInput whether to explain which input can play several notes together
          */
         Lesson(String id, String title, String blockHeading, String sectionHeading, boolean exercise,
-               boolean requireAllChecks, JSONArray steps, JSONArray checks, JSONArray preparations) {
+               boolean requireAllChecks, JSONArray steps, JSONArray checks, JSONArray preparations,
+               boolean chordInput) {
             this.id = id;
             this.title = title;
             this.blockHeading = blockHeading;
@@ -933,6 +780,7 @@ final class NativeIntroLessons {
             this.requireAllChecks = requireAllChecks;
             this.checks = checks;
             this.preparations = preparations;
+            this.chordInput = chordInput;
         }
     }
 }

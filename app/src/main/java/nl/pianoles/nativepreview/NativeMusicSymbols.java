@@ -36,7 +36,7 @@ final class NativeMusicSymbols {
                 if (index > 0) heading.setPadding(0, LessonStyle.dp(context, 16), 0, 0);
                 if (android.os.Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true);
                 content.addView(heading);
-                ImageView example = NativeIntroLessons.createImage(context, section.optString("image"));
+                ImageView example = NativeIntroElements.createImage(context, section.optString("image"));
                 if (example != null) {
                     example.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                     content.addView(example, new LinearLayout.LayoutParams(-1, -2));

@@ -94,8 +94,7 @@ final class NativeIntroCKeyboard {
         button.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         button.setTextColor(BLACK);
         button.setContentDescription(Translations.text(black ? "intro_c_black_key" : "intro_c_white_key", number));
-        if (black) button.setBackground(blackKeySurface(example ? MARKED_BLACK : BLACK));
-        else button.setBackground(LessonStyle.surface(context, example ? MARKED_WHITE : WHITE, BORDER, 4));
+        button.setBackground(keySurface(context, black, example));
         if (!black && example) {
             button.setText(Translations.text("intro_c_note"));
             button.setContentDescription(button.getText());
@@ -105,12 +104,16 @@ final class NativeIntroCKeyboard {
     }
 
     /**
-     * Show the same gold outline for mouse hover and keyboard focus as the web keyboard.
-     * @param fill current black-key colour, including the example and selected states
+     * Draw a key in the course colours. Black keys show the same gold outline for mouse hover
+     * and keyboard focus as the web keyboard.
+     * @param context context that provides the display density
+     * @param black whether this is a black key
+     * @param marked whether the key is an example or a correct answer
      * @return a key background whose outline follows the button state
      */
-    private GradientDrawable blackKeySurface(int fill) {
-        GradientDrawable surface = LessonStyle.surface(context, fill, 0, 4);
+    static GradientDrawable keySurface(Context context, boolean black, boolean marked) {
+        if (!black) return LessonStyle.surface(context, marked ? MARKED_WHITE : WHITE, BORDER, 4);
+        GradientDrawable surface = LessonStyle.surface(context, marked ? MARKED_BLACK : BLACK, 0, 4);
         ColorStateList outline = new ColorStateList(
                 new int[][]{{android.R.attr.state_hovered}, {android.R.attr.state_focused}, {}},
                 new int[]{BLACK_KEY_OUTLINE, BLACK_KEY_OUTLINE, Color.TRANSPARENT});
@@ -130,7 +133,7 @@ final class NativeIntroCKeyboard {
             found = !black && position == staffKey;
             feedback.setText(Translations.text(found ? "intro_answer_right" : "intro_answer_retry"));
             if (found) {
-                button.setBackground(LessonStyle.surface(context, MARKED_WHITE, BORDER, 4));
+                button.setBackground(keySurface(context, false, true));
                 onFound.run();
             }
             return;
@@ -143,7 +146,7 @@ final class NativeIntroCKeyboard {
             if (position == TARGET_C) firstBlack = true;
             else secondBlack = true;
             button.setSelected(true);
-            button.setBackground(blackKeySurface(MARKED_BLACK));
+            button.setBackground(keySurface(context, true, true));
             feedback.setText(Translations.text(firstBlack && secondBlack ? "intro_c_find_white" : "intro_c_find_pair"));
             return;
         }
@@ -154,7 +157,7 @@ final class NativeIntroCKeyboard {
         found = true;
         button.setText(Translations.text("intro_c_note"));
         button.setContentDescription(button.getText());
-        button.setBackground(LessonStyle.surface(context, MARKED_WHITE, BORDER, 4));
+        button.setBackground(keySurface(context, false, true));
         feedback.setText(Translations.text("intro_c_found"));
         onFound.run();
     }

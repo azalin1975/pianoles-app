@@ -260,6 +260,7 @@ final class NativeScoreLibrary {
         int courseNumber;
         String assessment = "";
         boolean preparation;
+        boolean allNotes;
 
         /**
          * Associate a bundled course score or a separate reading check with its lesson.
@@ -275,6 +276,7 @@ final class NativeScoreLibrary {
             course = lesson;
             this.courseNumber = courseNumber;
             preparation = track.has("label");
+            allNotes = track.optBoolean("allNotes", lesson.optBoolean("allNotes") && !preparation);
             if (!preparation && (!lesson.has("checks") || track != lesson)) assessment = lesson.optString("assessment");
         }
 

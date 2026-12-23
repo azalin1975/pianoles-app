@@ -1822,7 +1822,10 @@ public final class NativeLessonPreview extends LinearLayout {
             selectedSong = index;
             keyboard.setScore(score);
             if (song.course != null) {
-                keyboard.setPracticeMode(song.twoHands ? PracticeMode.TWO_HANDS : PracticeMode.ONE_HAND);
+                PracticeMode mode = song.twoHands ? PracticeMode.TWO_HANDS : PracticeMode.ONE_HAND;
+                // Chords need several notes per hand, which only the complete arrangement can ask for.
+                if (song.allNotes) mode = PracticeMode.ALL_NOTES;
+                keyboard.setPracticeMode(mode);
             }
             if (keyboard.practiceMode() != preferences.mode()) keyboard.setPracticeMode(keyboard.practiceMode());
             selectedPhrase = -1;

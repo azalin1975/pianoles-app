@@ -1305,6 +1305,127 @@ test("the introduction course resumes progress and opens its real practice exerc
     }
   });
 
+test("theory lessons check answers on the keyboard and finish with played chords", { timeout: 60000 },
+  /** Solve assignments with a mistake, then play a chord exercise on a simulated MIDI keyboard. */ async () => {
+    const output = mkdtempSync(path.join(tmpdir(), "pianoles-theory-"));
+    const bundle = path.join(output, "app.min.js");
+    const server = createLessonServer(bundle);
+    const errors = [];
+    let browser;
+    try {
+      execFileSync("bash", [path.join(PROJECT, "scripts/bundle-web.sh"), bundle], { stdio: "inherit" });
+      server.listen(0, "127.0.0.1");
+      await once(server, "listening");
+      browser = await chromium.launch({ executablePath: process.env.PIANOLES_CHROMIUM });
+      const page = await browser.newPage({ locale: "en-GB", viewport: { width: 390, height: 844 } });
+      page.setDefaultTimeout(10000);
+      page.on("pageerror", /** Collect unexpected script errors. */ error => errors.push(error.message));
+      await page.addInitScript(/** Provide a simulated piano and resume lesson 25 at its exercise. */ () => {
+        const access = new EventTarget();
+        const piano = new EventTarget();
+        piano.name = "Test piano";
+        piano.state = "connected";
+        piano.open = /** Accept the connection immediately. */ async () => piano;
+        piano.close = /** Release nothing. */ async () => piano;
+        access.inputs = new Map([["piano", piano]]);
+        navigator.permissions.query = /** Report an already granted MIDI permission. */ async () => ({ state: "granted" });
+        navigator.requestMIDIAccess = /** Provide the simulated instrument. */ async () => access;
+        window.sendMidi = /** Deliver one key change to the lesson. */ (status, pitch, velocity) => {
+          piano.onmidimessage?.({ data: new Uint8Array([status, pitch, velocity]) });
+        };
+        localStorage.setItem("pianoles.tourSeen", "true");
+        localStorage.setItem("pianoles.preferences", JSON.stringify({ practiceInput: "midi", countIn: false }));
+      });
+      await page.goto("http://127.0.0.1:" + server.address().port);
+      await page.locator('#introInvitation button[value="later"]').click();
+      await page.locator("#musicToggle").click();
+      await page.locator("#openIntroLessons").click();
+      const course = page.locator("#introLessons");
+      const next = course.getByRole("button", { name: "Next", exact: true });
+
+      /**
+       * Press a key of the assignment.
+       * @param {string} name accessible name before the key is found
+       */
+      async function press(name) {
+        // Black keys overlap the upper part of their white neighbours.
+        const y = name.startsWith("Black") ? 10 : 110;
+        await course.getByRole("button", { name, exact: true }).click({ position: { x: 4, y } });
+      }
+
+      await course.getByRole("button", { name: /^Lesson 21 / }).click();
+      await next.click();
+      assert.equal(await next.isEnabled(), false);
+      await course.getByText("Task 1 of 4", { exact: true }).waitFor();
+      await press("White key 2");
+      await course.getByRole("status").getByText("Not yet.", { exact: false }).waitFor();
+      for (const [index, key] of ["Black key 1", "White key 4", "White key 3", "Black key 3"].entries()) {
+        if (index === 3) {
+          await press("White key 4");
+          await course.getByRole("status").getByText("E to F is only a half step.", { exact: false }).waitFor();
+        }
+        await press(key);
+        if (index < 3) await course.getByRole("button", { name: "Next task", exact: true }).click();
+      }
+      await course.getByText("Right first time: 2 of 4.", { exact: true }).waitFor();
+      assert.equal(await course.locator(".intro-c-selected").innerText(), "F♯");
+      assert.equal(await next.isEnabled(), true);
+      await course.getByRole("button", { name: "Practise again", exact: true }).click();
+      await course.getByText("Task 1 of 4", { exact: true }).waitFor();
+      assert.equal(await next.isEnabled(), true);
+
+      await page.evaluate(/** Resume the first chord lesson at its final step. */ () => {
+        localStorage.setItem("pianoles.intro-lessons", JSON.stringify({ "intro-theory-5": { done: false, step: 3 } }));
+      });
+      await page.reload();
+      await page.locator("#musicToggle").click();
+      await page.locator("#openIntroLessons").click();
+      await course.getByRole("button", { name: /^Lesson 25 / }).click();
+      for (const answers of [["White key 3", "White key 5"], ["White key 6", "White key 8"], ["White key 7", "White key 9"]]) {
+        if (answers[0] === "White key 3") await next.click();
+        for (const key of answers) await press(key);
+        if (answers[0] !== "White key 7") await course.getByRole("button", { name: "Next task", exact: true }).click();
+      }
+      await next.click();
+      for (let round = 0; round < 3; round++) {
+        const picture = await course.locator(".intro-round img").getAttribute("src");
+        const chord = { c: "C (C–E–G)", f: "F (F–A–C)", g: "G (G–B–D)" }[picture.match(/triad-([cfg])/)[1]];
+        await course.getByRole("button", { name: chord, exact: true }).click();
+        if (round < 2) await course.getByRole("button", { name: "Next task", exact: true }).click();
+      }
+      await course.getByText("Right first time: 3 of 3.", { exact: true }).waitFor();
+      await next.click();
+      await course.getByText("Playing on the screen?", { exact: false }).waitFor();
+      await course.locator("#introActions .intro-primary").click();
+      const chords = [[60, 64, 67], [60, 64, 67], [65, 69, 72], [65, 69, 72], [67, 71, 74], [67, 71, 74], [60, 64, 67]];
+      for (const [index, pitches] of chords.entries()) {
+        await page.waitForFunction(/** Wait until this chord holds the lesson clock. */ expected =>
+          document.querySelector("#status").textContent.endsWith(" to continue")
+            && document.querySelector("#progress").value === expected, index);
+        await page.evaluate(/** Press the complete chord. */ notes => {
+          for (const note of notes) window.sendMidi(0x90, note, 90);
+        }, pitches);
+        await page.waitForFunction(/** Hold the chord until it is accepted. */ expected =>
+          document.querySelector("#progress").value !== expected, index);
+        await page.evaluate(/** Release the complete chord. */ notes => {
+          for (const note of notes) window.sendMidi(0x80, note, 0);
+        }, pitches);
+      }
+      await page.locator("#practiceResult").waitFor({ timeout: 15000 });
+      assert.match(await page.locator("#resultScore").innerText(), /^21\/21/);
+      await page.locator("#practiceResult").getByRole("button", { name: "OK", exact: true }).click();
+      await course.getByRole("button", { name: /^Lesson 25 .*Lesson complete$/ }).waitFor();
+      assert.deepEqual(errors, []);
+    } finally {
+      try {
+        await browser?.close();
+      } finally {
+        server.close();
+        rmSync(output, { recursive: true, force: true });
+      }
+    }
+  });
+
 test("a learner can choose bars and repeat them in both displays", { timeout: 60000 },
   /** Practise and listen to a short passage with the real transport, score and history. */ async () => {
     const output = mkdtempSync(path.join(tmpdir(), "pianoles-passage-"));

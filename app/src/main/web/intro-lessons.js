@@ -5,7 +5,11 @@ import { makePickerIcon } from "./library-picker.js";
 import { describeScore } from "./practice-score.js";
 import { readIntroProgress, saveIntroLesson } from "./intro-progress.js";
 import { text } from "./translations.js";
+import { CourseAudio } from "./intro-course-audio.js";
+import { addCourseKeys } from "./intro-course-keys.js";
 import { addCourseQuestion } from "./intro-course-question.js";
+import { addCourseRounds } from "./intro-course-rounds.js";
+import { addButton, addImage, addText } from "./intro-elements.js";
 
 const MAX_FAILURES = 3;
 const FAILURE_KEY = "pianoles.intro-failures.";
@@ -22,7 +26,8 @@ export const INTRO_EXERCISES = lessons.flatMap(
         /** Reuse the lesson metadata for each separate reading melody. */ check => ({ ...song, ...check })),
       ...(lesson.preparations ?? []).map(
         /** Load a separate preparation without treating it as the final assessment. */ track =>
-          ({ ...song, ...track, preparation: true, assessment: undefined, twoHands: track.twoHands === true }))];
+          ({ ...song, ...track, preparation: true, assessment: undefined, twoHands: track.twoHands === true,
+            allNotes: track.allNotes === true }))];
   }
 );
 
@@ -31,12 +36,14 @@ export const INTRO_EXERCISES = lessons.flatMap(
  * @param {object} ui indexed application elements
  * @param {function(string, boolean): void} openExercise loads and starts an exercise in the requested mode
  * @param {function(): Promise<object[]>} readAttempts loads completed and aborted local history rows
+ * @param {function(): AudioContext} getContext reads the shared audio context for sounding examples
  * @returns {object} course overview and completion API for practice results
  */
-export function bindIntroLessons(ui, openExercise, readAttempts) {
+export function bindIntroLessons(ui, openExercise, readAttempts, getContext) {
   const { introLessons: dialog, introTitle: title, introBody: body, introActions: footer } = ui;
   const failures = new Map();
   const rehearsedLessons = new Set();
+  const audio = new CourseAudio(getContext);
   let progress = readIntroProgress();
   let readingAttempt = 0;
   let stopExample;
@@ -311,6 +318,7 @@ export function bindIntroLessons(ui, openExercise, readAttempts) {
     if (current.image && current.interaction !== "find-c") addImage(body, current.image, current.alt);
     addText(body, "p", current.body);
     if (current.note) addText(body, "p", current.note);
+    if (last && lesson.chordInput) addText(body, "p", "course_chord_input");
     if (current.interaction === "find-c") {
       const next = addButton(footer, text("intro_next"), true,
         /** Present the instructions before starting practice. */ () => showStep(lesson, index + 1));
@@ -323,11 +331,11 @@ export function bindIntroLessons(ui, openExercise, readAttempts) {
         /** Continue after the correct key has been selected. */ () => showStep(lesson, index + 1));
       next.disabled = true;
       addIntroCKeyboard(body, /** Unlock the next step. */ () => { next.disabled = false; }, current.key);
-    } else if (current.interaction === "quiz") {
+    } else if (current.interaction === "quiz" || current.interaction === "keys") {
       const next = addButton(footer, text("intro_next"), true,
         /** Continue after a successful answer. */ () => showStep(lesson, index + 1));
       next.disabled = true;
-      stopExample = addCourseQuestion(body, current, /** Unlock the next step. */ () => { next.disabled = false; });
+      addAssignment(current, /** Unlock the next step. */ () => { next.disabled = false; });
     } else if (current.interaction === "ready-c") {
       addButton(footer, text("intro_c_ready"), true,
         /** Load and start practice after the learner confirms readiness. */ () => launch(lesson, false));
@@ -358,6 +366,31 @@ export function bindIntroLessons(ui, openExercise, readAttempts) {
       if (index > 0) showStep(lesson, index - 1);
       else overview();
     });
+  }
+
+  /**
+   * Show a single question, or the series of questions or keyboard assignments in this step.
+   * @param {object} step instruction with an interaction
+   * @param {function(): void} onComplete enables the next lesson step
+   */
+  function addAssignment(step, onComplete) {
+    if (!step.rounds) {
+      stopExample = addCourseQuestion(body, step, onComplete, audio);
+      return;
+    }
+    stopExample = /** Silence the example of the current assignment. */ () => audio.stop();
+    addCourseRounds(body, step, /** Render the assignment with its own picture. */ (area, round, solved) => {
+      audio.stop();
+      if (round.picture) addImage(area, round.picture, round.alt);
+      if (round.interaction === "keys") {
+        if (round.listen) {
+          addButton(area, text("course_listen"), false, /** Play the melody for this assignment. */ () => audio.play(round.listen));
+        }
+        addCourseKeys(area, round, audio, solved);
+      } else {
+        addCourseQuestion(area, round, solved, audio);
+      }
+    }, onComplete);
   }
 
   /**
@@ -459,53 +492,6 @@ export function bindIntroLessons(ui, openExercise, readAttempts) {
 
   return { open, complete, finishAttempt, hasExercise, showReference, inviteIfUnseen, openFromTour, returnToPractice };
 }
-
-/**
- * Append a localized heading or description.
- * @param {HTMLElement} parent container
- * @param {string} tag semantic element name
- * @param {string} key localization key
- * @param {string} [className] styling for a particular heading or description
- */
-function addText(parent, tag, key, className) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.textContent = text(key);
-  parent.append(node);
-}
-
-/**
- * Display an offline illustration whose instructions are supplied by nearby text.
- * @param {HTMLElement} parent container
- * @param {string} name course asset basename
- * @param {string} [alt] accessible description for an interactive notation example
- */
-function addImage(parent, name, alt) {
-  const image = document.createElement("img");
-  image.src = "intro/" + name + ".webp";
-  image.alt = alt ? text(alt) : "";
-  image.addEventListener("error", /** Keep text visible if an image is unavailable. */ () => image.remove(), { once: true });
-  parent.append(image);
-}
-
-/**
- * Append a course action using the shared color and touch geometry.
- * @param {HTMLElement} parent container
- * @param {string} label localized button text
- * @param {boolean} primary whether the button is the main action
- * @param {function(): void} onClick action to invoke
- * @returns {HTMLButtonElement} appended action
- */
-function addButton(parent, label, primary, onClick) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = label;
-  button.classList.toggle("intro-primary", primary);
-  button.addEventListener("click", onClick);
-  parent.append(button);
-  return button;
-}
-
 
 /**
  * Display the strongest completed score per visible exercise in the order of its lesson actions.
