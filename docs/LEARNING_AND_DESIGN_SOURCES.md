@@ -2,13 +2,13 @@
 
 Dit overzicht legt vast welke theorieën, onderzoeken, websites en boeken bij de lessen en het ontwerp van PianoLes horen. De afspraken staan in [AGENTS.md](../AGENTS.md#bronnen-voor-lessen-en-appontwerp). Muziekbronnen en licenties staan apart in de [README](../README.md#muziekbronnen).
 
-**Belangrijk over de herkomst.** Bij het maken van de twintig lessen is niet vastgelegd welke websites, lesboeken of pianomethodes zijn gebruikt. De projectbestanden, de Git-geschiedenis en de pull requests noemen er geen. Dit bestand reconstrueert die herkomst niet. De bronnen met status *Achteraf gecontroleerd* zijn op 23 december 2026 opgezocht om de lesinhoud te toetsen. Ze bevestigen een uitspraak, maar zijn geen bewijs dat de les erop is gebaseerd. Geen enkele bron heeft PianoLes zelf getest.
+**Belangrijk over de herkomst.** Bij het maken van de eerste twintig lessen is niet vastgelegd welke websites, lesboeken of pianomethodes zijn gebruikt. De projectbestanden, de Git-geschiedenis en de pull requests noemen er geen. Dit bestand reconstrueert die herkomst niet. De bronnen met status *Achteraf gecontroleerd* zijn op 23 december 2026 opgezocht om de lesinhoud te toetsen. Ze bevestigen een uitspraak, maar zijn geen bewijs dat de les erop is gebaseerd. Voor de lessen 21 tot en met 28 zijn de bronnen wel tijdens het maken geraadpleegd. Die hebben status *Gebruikt*. Geen enkele bron heeft PianoLes zelf getest.
 
 ## Status per bron
 
 | Status | Betekenis |
 | --- | --- |
-| **Gebruikt** | De app of README noemt de bron al als onderbouwing van een ontwerpkeuze. |
+| **Gebruikt** | De app of README noemt de bron als onderbouwing van een ontwerpkeuze, of de bron is tijdens het maken van de les geraadpleegd. |
 | **Achteraf gecontroleerd** | Later gevonden. De bron ondersteunt de genoemde uitspraak in de les. |
 | **Achtergrond** | Onderzoek of vakliteratuur die een keuze begrijpelijk maakt, maar haar niet bewijst. |
 | **Aanbevolen** | Verder lezen. |
@@ -21,6 +21,15 @@ Dit overzicht legt vast welke theorieën, onderzoeken, websites en boeken bij de
 | --- | --- | --- |
 | **D1** | Duke, R. A., Simmons, A. L. & Cash, C. D. (2009). *It’s Not How Much; It’s How. Characteristics of Practice Behavior and Retention of Performance Skills.* Journal of Research in Music Education, 56(4), 310–321. [doi.org/10.1177/0022429408328851](https://doi.org/10.1177/0022429408328851) | Onderbouwt in **Achtergrond van de oefenmethode** de aandacht voor nauwkeurig oefenen. Zeventien gevorderde pianostudenten oefenden één passage. Het aandeel juiste pogingen hing samen met de uitvoering de volgende dag, de oefentijd niet. Het gaat om een samenhang bij gevorderden, niet om bewijs voor beginners. Gecontroleerd via de samenvatting. |
 | **D2** | Caramiaux, B., Bevilacqua, F., Wanderley, M. M. & Palmer, C. (2018). *Dissociable effects of practice variability on learning motor and timing skills.* PLoS ONE, 13(3), e0193580. [doi.org/10.1371/journal.pone.0193580](https://doi.org/10.1371/journal.pone.0193580) | Onderbouwt daar het apart oefenen van beweging en timing en het aanpassen van het tempo. 48 deelnemers zonder formele muziekopleiding oefenden een korte reeks. De variatie in tempo had weinig effect op timing. Het artikel test geen stapsgewijze tempoverhoging. |
+
+De volgende bronnen zijn op 23 december 2026 geraadpleegd bij het maken van de lessen 21 tot en met 28. De teksten, afbeeldingen, opdrachten en oefeningen zijn door PianoLes zelf gemaakt en niet overgenomen.
+
+| Code | Bron | Toepassing en grenzen |
+| --- | --- | --- |
+| **T1** | Gotham, M. e.a. (2023). *Open Music Theory*. CC BY-SA 4.0. Hoofdstukken N1f en N1g hieronder, [Intervals](https://viva.pressbooks.pub/openmusictheory/chapter/intervals/) (Hamm & Hughes) en [Triads](https://viva.pressbooks.pub/openmusictheory/chapter/triads/) (Hamm). | Hele en halve stappen, het patroon van majeur, de voortekens van C, G en F, het tellen van intervallen met beide noten, en grondtoon, terts en kwint. De kleine terts is een halve stap kleiner dan de grote. |
+| **T2** | Clark, M. (2026). *Baylor Piano Basics*. Baylor University. CC BY-NC-SA 4.0. [Tetrachord Scales](https://openbooks.library.baylor.edu/pianobasics/?p=57), [One-Octave Major Scales](https://openbooks.library.baylor.edu/pianobasics/?p=59), [Triad Inversions](https://openbooks.library.baylor.edu/pianobasics/chapter/triad-inversions/), [Harmonization with Chord Roots](https://openbooks.library.baylor.edu/pianobasics/?p=90), [Harmonization with Chords](https://openbooks.library.baylor.edu/pianobasics/?p=102) en [Memorable Melodies](https://openbooks.library.baylor.edu/pianobasics/?p=92). | Een toonladder over twee handen verdelen (links 5–4–3–2, rechts 2–3–4–5), de duimonderzet, akkoorden gebroken en tegelijk, omkeringen, begeleiden met de akkoorden op de eerste, vierde en vijfde toon, en akkoorden dicht bij elkaar houden. |
+| **T3** | Stevens, D. (2022). [Improvising a Chordal Accompaniment to a Melody](https://uen.pressbooks.pub/auralskills/chapter/improvising-a-chordal-accompaniment-to-a-melody/). In T. Chenette (red.), *Foundations of Aural Skills*. | Letten op melodienoten op sterke tellen en een ander akkoord kiezen als het botst. |
+| **T4** | Smit, E. A., Milne, A. J., Sarvasy, H. S. & Dean, R. T. (2022). *Emotional responses in Papua New Guinea show negligible evidence for a universal effect of major versus minor music.* PLoS ONE, 17(6), e0269597. [doi.org/10.1371/journal.pone.0269597](https://doi.org/10.1371/journal.pone.0269597) | Onderbouwt in les 26 dat de indruk van helder en donker samenhangt met de muziek die iemand kent. Deelnemers met heel weinig ervaring met westerse muziek vonden majeur niet aantoonbaar vrolijker. De auteurs sluiten een universeel effect niet uit. |
 
 ### Achteraf gecontroleerd
 
@@ -85,6 +94,14 @@ De webpagina’s zijn op 23 december 2026 geraadpleegd, deels via een opgeslagen
 | **18. Herhalingen volgen** | Terug naar beginteken of begin, slot 1 overslaan (N1e, N2). | De speelroute eerst aanwijzen. |
 | **19. Zacht, sterk en kort** | *p*, *f*, punt en boog (N1e). | De volgorde zacht en gebonden, daarna sterk en kort. |
 | **20. Een nieuw stukje lezen** | Vooraf kijken en rustig in de puls spelen (P6). | |
+| **21. Hele en halve stappen** | Stappen en majeurpatroon (T1). Ladder over twee handen (T2). | Zelf ladders bouwen op de toetsen als eerste opdracht. |
+| **22. Een toonladder spelen** | Vingerzetting en duimonderzet (T2). | Eerst alleen de overgang met de duim oefenen. |
+| **23. Afstanden herkennen** | Intervallen tellen (T1). | Beginnen met secunde, terts, kwart en kwint. Lezen op afstand in plaats van per nootnaam. |
+| **24. Waar is het stuk thuis?** | Voortekens en grondtoon in C, G en F (T1). | De laatste noot op gehoor kiezen. Dezelfde melodie in een andere toonsoort spelen. |
+| **25. Je eerste akkoord** | Opbouw van een drieklank (T1). Eerst gebroken, dan samen (T2). | |
+| **26. Majeur en mineur** | De verlaagde terts (T1). Klankindruk hangt af van muzikale ervaring (T4). | De zes luistervragen als oefenvorm. |
+| **27. Akkoorden dichtbij** | Omkeringen (T2). Akkoorden dicht bij elkaar (T2). | De vingerzettingen 1–3–5 en 1–2–5 per akkoord zijn een eigen voorstel. |
+| **28. Begeleid een melodie** | Drie hoofdakkoorden (T2). Sterke tellen en botsende noten (T3). Een bekende melodie als oefening (T2). | De gekozen akkoorden en vingerzettingen links zijn een eigen bewerking. |
 
 ### Aandachtspunten uit de controle
 
@@ -95,7 +112,8 @@ De webpagina’s zijn op 23 december 2026 geraadpleegd, deels via een opgeslagen
 
 | Keuze | Bron |
 | --- | --- |
-| Volgorde van de twintig lessen, blokken en secties | Geen bron gevonden. Eigen volgorde. |
+| Volgorde van de achtentwintig lessen, blokken en secties | Geen bron gevonden. Eigen volgorde. |
+| Reeksen korte opdrachten met directe uitleg en herhalen in een andere volgorde | Geen bron gevonden. Er is ook geen onderzoek gevonden dat aantoont dat theorielessen in een app het pianospel verbeteren. |
 | Eerst op gehoor en toetsen, daarna notenlezen | Achtergrond: A1. |
 | Eerst **Luisteren**, dan spelen | Achtergrond: A3. |
 | **Gewoon oefenen** wacht, **Doorspelen op tempo** loopt door | D1 en D2 geven context voor nauwkeurigheid en timing apart. Dat wachten beter werkt, is niet onderzocht. |

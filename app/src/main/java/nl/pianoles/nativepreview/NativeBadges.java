@@ -238,7 +238,7 @@ final class NativeBadges {
             surface.setOrientation(GradientDrawable.Orientation.TL_BR);
             surface.setColors(new int[]{EARNED_LIGHT, Color.parseColor(badge.optString("color"))});
             surface.setStroke(LessonStyle.dp(context, 2), EARNED_BORDER);
-            ImageView image = NativeIntroLessons.createImage(context, badge.optString("image"));
+            ImageView image = NativeIntroElements.createImage(context, badge.optString("image"));
             int iconSize = LessonStyle.dp(context, 48);
             if (image != null) tile.addView(image, new LinearLayout.LayoutParams(iconSize, iconSize));
             tile.addView(label(context, badge.optString("title"), EARNED_TEXT, true));

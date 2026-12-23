@@ -905,6 +905,21 @@ button.settings-help-button:focus-visible { opacity: 1; }
   }
 }
 .intro-dialog button:disabled { opacity: .5; }
+.intro-round {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 9px;
+}
+.intro-round img { max-width: 480px; align-self: center; }
+.intro-dialog .intro-round-prompt { font-weight: 600; }
+.intro-dialog .intro-c-keyboard .intro-c-black:is(.intro-c-example, .intro-c-selected) {
+  justify-content: center;
+  padding-bottom: 8px;
+  color: white;
+  font-size: 11px;
+  white-space: nowrap;
+}
 
 .intro-reference-actions {
   display: flex;

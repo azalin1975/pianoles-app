@@ -664,5 +664,978 @@
       }
     ],
     "badge": "reading-score"
+  },
+  {
+    "id": "intro-theory-1",
+    "title": "theory_1",
+    "seconds": 16,
+    "lessonNumber": 21,
+    "steps": [
+      {
+        "title": "theory_steps",
+        "body": "theory_steps_body",
+        "image": "theory-steps"
+      },
+      {
+        "title": "theory_steps_find",
+        "body": "theory_steps_find_body",
+        "interaction": "keys",
+        "retry": "theory_steps_retry",
+        "low": 60,
+        "whites": 7,
+        "play": "sequence",
+        "rounds": [
+          {
+            "prompt": "theory_half_above_c",
+            "given": [60],
+            "answer": [61]
+          },
+          {
+            "prompt": "theory_half_above_e",
+            "given": [64],
+            "answer": [65],
+            "hints": {
+              "66": "theory_no_black_key"
+            }
+          },
+          {
+            "prompt": "theory_whole_above_d",
+            "given": [62],
+            "answer": [64]
+          },
+          {
+            "prompt": "theory_whole_above_e",
+            "given": [64],
+            "answer": [66],
+            "hints": {
+              "65": "theory_only_half"
+            }
+          }
+        ]
+      },
+      {
+        "title": "theory_pattern",
+        "body": "theory_pattern_body",
+        "image": "theory-pattern"
+      },
+      {
+        "title": "theory_build_scale",
+        "body": "theory_build_scale_body",
+        "interaction": "keys",
+        "retry": "theory_scale_retry",
+        "whites": 8,
+        "ordered": true,
+        "play": "sequence",
+        "rounds": [
+          {
+            "prompt": "theory_build_g",
+            "low": 67,
+            "given": [67],
+            "answer": [69, 71, 72, 74, 76, 78, 79],
+            "hints": {
+              "77": "theory_need_sharp"
+            }
+          },
+          {
+            "prompt": "theory_build_f",
+            "low": 65,
+            "flats": true,
+            "given": [65],
+            "answer": [67, 69, 70, 72, 74, 76, 77],
+            "hints": {
+              "71": "theory_need_flat"
+            }
+          }
+        ]
+      },
+      {
+        "title": "theory_why_sharp",
+        "body": "theory_why_sharp_body",
+        "interaction": "quiz",
+        "choices": [
+          "theory_why_sharp_a",
+          "theory_why_sharp_b"
+        ],
+        "correct": 1
+      },
+      {
+        "title": "theory_1_play",
+        "body": "theory_1_play_body"
+      }
+    ],
+    "reviewLesson": "intro-reading-6",
+    "defaultSheet": false,
+    "twoHands": true,
+    "blockHeading": "theory_course",
+    "sectionHeading": "course_scales_and_key"
+  },
+  {
+    "id": "intro-theory-2",
+    "title": "theory_2",
+    "seconds": 16,
+    "lessonNumber": 22,
+    "steps": [
+      {
+        "title": "theory_thumb",
+        "body": "theory_thumb_body",
+        "image": "theory-thumb"
+      },
+      {
+        "title": "theory_thumb_find",
+        "body": "theory_thumb_find_body",
+        "interaction": "keys",
+        "retry": "theory_thumb_retry",
+        "low": 60,
+        "whites": 8,
+        "play": "sequence",
+        "rounds": [
+          {
+            "prompt": "theory_thumb_up",
+            "given": [60, 62, 64],
+            "answer": [65]
+          },
+          {
+            "prompt": "theory_thumb_down",
+            "given": [72, 71, 69, 67, 65],
+            "answer": [64]
+          },
+          {
+            "prompt": "theory_thumb_left",
+            "given": [60, 62, 64, 65, 67],
+            "answer": [69]
+          }
+        ]
+      },
+      {
+        "title": "theory_2_play",
+        "body": "theory_2_play_body",
+        "note": "theory_2_more"
+      }
+    ],
+    "reviewLesson": "intro-theory-1",
+    "defaultSheet": false,
+    "preparations": [
+      {
+        "id": "intro-theory-2-thumb",
+        "seconds": 8,
+        "label": "theory_thumb_practice"
+      },
+      {
+        "id": "intro-theory-2-left",
+        "seconds": 16,
+        "label": "intro_practice_left"
+      }
+    ]
+  },
+  {
+    "id": "intro-theory-3",
+    "title": "theory_3",
+    "seconds": 8,
+    "lessonNumber": 23,
+    "steps": [
+      {
+        "title": "theory_intervals",
+        "body": "theory_intervals_body",
+        "image": "theory-intervals"
+      },
+      {
+        "title": "theory_interval_keys",
+        "body": "theory_interval_keys_body",
+        "interaction": "keys",
+        "retry": "theory_interval_retry",
+        "low": 60,
+        "whites": 8,
+        "play": "sequence",
+        "rounds": [
+          {
+            "prompt": "theory_third_c",
+            "given": [60],
+            "answer": [64]
+          },
+          {
+            "prompt": "theory_fourth_d",
+            "given": [62],
+            "answer": [67]
+          },
+          {
+            "prompt": "theory_second_g",
+            "given": [67],
+            "answer": [69]
+          },
+          {
+            "prompt": "theory_fifth_f",
+            "given": [65],
+            "answer": [72]
+          }
+        ]
+      },
+      {
+        "title": "theory_interval_read",
+        "body": "theory_interval_read_body",
+        "interaction": "quiz",
+        "choices": [
+          "theory_second",
+          "theory_third",
+          "theory_fourth",
+          "theory_fifth"
+        ],
+        "shuffle": true,
+        "retry": "theory_interval_read_retry",
+        "rounds": [
+          {
+            "picture": "theory-interval-c",
+            "alt": "theory_interval_alt_c",
+            "correct": 0
+          },
+          {
+            "picture": "theory-interval-a",
+            "alt": "theory_interval_alt_a",
+            "correct": 1
+          },
+          {
+            "picture": "theory-interval-d",
+            "alt": "theory_interval_alt_d",
+            "correct": 2
+          },
+          {
+            "picture": "theory-interval-b",
+            "alt": "theory_interval_alt_b",
+            "correct": 3
+          }
+        ]
+      },
+      {
+        "title": "theory_interval_hear",
+        "body": "theory_interval_hear_body",
+        "interaction": "quiz",
+        "choices": [
+          "theory_second",
+          "theory_fifth"
+        ],
+        "shuffle": true,
+        "retry": "theory_interval_hear_retry",
+        "rounds": [
+          {
+            "examples": [
+              [
+                [0, 70, 60],
+                [70, 70, 62],
+                [150, 150, 60],
+                [150, 150, 62]
+              ]
+            ],
+            "correct": 0
+          },
+          {
+            "examples": [
+              [
+                [0, 70, 60],
+                [70, 70, 67],
+                [150, 150, 60],
+                [150, 150, 67]
+              ]
+            ],
+            "correct": 1
+          },
+          {
+            "examples": [
+              [
+                [0, 70, 65],
+                [70, 70, 67],
+                [150, 150, 65],
+                [150, 150, 67]
+              ]
+            ],
+            "correct": 0
+          },
+          {
+            "examples": [
+              [
+                [0, 70, 62],
+                [70, 70, 69],
+                [150, 150, 62],
+                [150, 150, 69]
+              ]
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "title": "theory_3_play",
+        "body": "theory_3_play_body"
+      }
+    ],
+    "reviewLesson": "intro-five",
+    "defaultSheet": true,
+    "assessment": "sight",
+    "checks": [
+      {
+        "id": "intro-theory-3-check",
+        "seconds": 8
+      },
+      {
+        "id": "intro-theory-3-check-b",
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "intro-theory-4",
+    "title": "theory_4",
+    "seconds": 16,
+    "lessonNumber": 24,
+    "steps": [
+      {
+        "title": "theory_home",
+        "body": "theory_home_body",
+        "image": "theory-keys",
+        "note": "theory_home_note"
+      },
+      {
+        "title": "theory_home_hear",
+        "body": "theory_home_hear_body",
+        "interaction": "quiz",
+        "choices": [
+          "intro_touch_a",
+          "intro_touch_b"
+        ],
+        "shuffle": true,
+        "retry": "theory_home_hear_retry",
+        "rounds": [
+          {
+            "examples": [
+              [
+                [0, 45, 60],
+                [45, 45, 64],
+                [90, 45, 67],
+                [135, 45, 64],
+                [180, 45, 62],
+                [225, 110, 60]
+              ],
+              [
+                [0, 45, 60],
+                [45, 45, 64],
+                [90, 45, 67],
+                [135, 45, 64],
+                [180, 45, 60],
+                [225, 110, 62]
+              ]
+            ],
+            "correct": 0
+          },
+          {
+            "examples": [
+              [
+                [0, 45, 67],
+                [45, 45, 71],
+                [90, 45, 74],
+                [135, 45, 71],
+                [180, 45, 67],
+                [225, 110, 66]
+              ],
+              [
+                [0, 45, 67],
+                [45, 45, 71],
+                [90, 45, 74],
+                [135, 45, 71],
+                [180, 45, 69],
+                [225, 110, 67]
+              ]
+            ],
+            "correct": 1
+          },
+          {
+            "examples": [
+              [
+                [0, 45, 65],
+                [45, 45, 69],
+                [90, 45, 72],
+                [135, 45, 70],
+                [180, 45, 67],
+                [225, 110, 65]
+              ],
+              [
+                [0, 45, 65],
+                [45, 45, 69],
+                [90, 45, 72],
+                [135, 45, 69],
+                [180, 45, 65],
+                [225, 110, 67]
+              ]
+            ],
+            "correct": 0
+          }
+        ]
+      },
+      {
+        "title": "theory_signature",
+        "body": "theory_signature_body",
+        "interaction": "quiz",
+        "choices": [
+          "theory_c_major",
+          "theory_g_major",
+          "theory_f_major"
+        ],
+        "shuffle": true,
+        "retry": "theory_signature_retry",
+        "rounds": [
+          {
+            "picture": "theory-key-c",
+            "alt": "theory_key_alt_c",
+            "correct": 0
+          },
+          {
+            "picture": "theory-key-g",
+            "alt": "theory_key_alt_g",
+            "correct": 1
+          },
+          {
+            "picture": "theory-key-f",
+            "alt": "theory_key_alt_f",
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "title": "theory_home_find",
+        "body": "theory_home_find_body",
+        "interaction": "keys",
+        "retry": "theory_home_find_retry",
+        "low": 60,
+        "whites": 7,
+        "rounds": [
+          {
+            "picture": "theory-key-g",
+            "alt": "theory_key_alt_g",
+            "listen": [
+              [0, 45, 67],
+              [45, 45, 69],
+              [90, 45, 71],
+              [135, 45, 74],
+              [180, 45, 71],
+              [225, 110, 69]
+            ],
+            "answer": [67]
+          },
+          {
+            "picture": "theory-key-f",
+            "alt": "theory_key_alt_f",
+            "listen": [
+              [0, 45, 65],
+              [45, 45, 69],
+              [90, 45, 72],
+              [135, 45, 70],
+              [180, 45, 69],
+              [225, 110, 67]
+            ],
+            "answer": [65]
+          },
+          {
+            "picture": "theory-key-c",
+            "alt": "theory_key_alt_c",
+            "listen": [
+              [0, 45, 64],
+              [45, 45, 67],
+              [90, 45, 65],
+              [135, 45, 64],
+              [180, 45, 65],
+              [225, 110, 62]
+            ],
+            "answer": [60]
+          }
+        ]
+      },
+      {
+        "title": "theory_4_play",
+        "body": "theory_4_play_body"
+      }
+    ],
+    "reviewLesson": "intro-reading-6",
+    "defaultSheet": true,
+    "preparations": [
+      {
+        "id": "intro-theory-4-g",
+        "seconds": 16,
+        "label": "theory_same_in_g"
+      }
+    ]
+  },
+  {
+    "id": "intro-theory-5",
+    "title": "theory_5",
+    "seconds": 16,
+    "lessonNumber": 25,
+    "steps": [
+      {
+        "title": "theory_chord",
+        "body": "theory_chord_body",
+        "image": "theory-chord"
+      },
+      {
+        "title": "theory_chord_build",
+        "body": "theory_chord_build_body",
+        "interaction": "keys",
+        "retry": "theory_chord_retry",
+        "low": 60,
+        "whites": 9,
+        "play": "chord",
+        "rounds": [
+          {
+            "prompt": "theory_chord_c",
+            "given": [60],
+            "answer": [64, 67]
+          },
+          {
+            "prompt": "theory_chord_f",
+            "given": [65],
+            "answer": [69, 72]
+          },
+          {
+            "prompt": "theory_chord_g",
+            "given": [67],
+            "answer": [71, 74]
+          }
+        ]
+      },
+      {
+        "title": "theory_chord_read",
+        "body": "theory_chord_read_body",
+        "interaction": "quiz",
+        "choices": [
+          "theory_chord_name_c",
+          "theory_chord_name_f",
+          "theory_chord_name_g"
+        ],
+        "shuffle": true,
+        "retry": "theory_chord_read_retry",
+        "rounds": [
+          {
+            "picture": "theory-triad-f",
+            "alt": "theory_triad_alt_f",
+            "correct": 1
+          },
+          {
+            "picture": "theory-triad-c",
+            "alt": "theory_triad_alt_c",
+            "correct": 0
+          },
+          {
+            "picture": "theory-triad-g",
+            "alt": "theory_triad_alt_g",
+            "correct": 2
+          }
+        ]
+      },
+      {
+        "title": "theory_5_play",
+        "body": "theory_5_play_body"
+      }
+    ],
+    "reviewLesson": "intro-theory-3",
+    "defaultSheet": false,
+    "allNotes": true,
+    "chordInput": true,
+    "sectionHeading": "course_chords",
+    "preparations": [
+      {
+        "id": "intro-theory-5-broken",
+        "seconds": 12,
+        "label": "theory_broken"
+      }
+    ]
+  },
+  {
+    "id": "intro-theory-6",
+    "title": "theory_6",
+    "seconds": 16,
+    "lessonNumber": 26,
+    "steps": [
+      {
+        "title": "theory_minor_learn",
+        "body": "theory_minor_learn_body",
+        "image": "theory-minor"
+      },
+      {
+        "title": "theory_minor_build",
+        "body": "theory_minor_build_body",
+        "interaction": "keys",
+        "retry": "theory_minor_retry",
+        "low": 60,
+        "whites": 9,
+        "flats": true,
+        "play": "chord",
+        "rounds": [
+          {
+            "prompt": "theory_minor_c",
+            "given": [60, 67],
+            "answer": [63],
+            "hints": {
+              "64": "theory_minor_hint"
+            }
+          },
+          {
+            "prompt": "theory_minor_f",
+            "given": [65, 72],
+            "answer": [68],
+            "hints": {
+              "69": "theory_minor_hint"
+            }
+          },
+          {
+            "prompt": "theory_minor_g",
+            "given": [67, 74],
+            "answer": [70],
+            "hints": {
+              "71": "theory_minor_hint"
+            }
+          },
+          {
+            "prompt": "theory_minor_a",
+            "low": 69,
+            "given": [69],
+            "answer": [72, 76],
+            "hints": {
+              "73": "theory_minor_hint"
+            }
+          }
+        ]
+      },
+      {
+        "title": "theory_minor_hear",
+        "body": "theory_minor_hear_body",
+        "interaction": "quiz",
+        "choices": [
+          "theory_major",
+          "theory_minor"
+        ],
+        "shuffle": true,
+        "retry": "theory_minor_hear_retry",
+        "rounds": [
+          {
+            "examples": [
+              [
+                [0, 170, 60],
+                [0, 170, 64],
+                [0, 170, 67]
+              ]
+            ],
+            "correct": 0
+          },
+          {
+            "examples": [
+              [
+                [0, 170, 60],
+                [0, 170, 63],
+                [0, 170, 67]
+              ]
+            ],
+            "correct": 1
+          },
+          {
+            "examples": [
+              [
+                [0, 170, 65],
+                [0, 170, 69],
+                [0, 170, 72]
+              ]
+            ],
+            "correct": 0
+          },
+          {
+            "examples": [
+              [
+                [0, 170, 65],
+                [0, 170, 68],
+                [0, 170, 72]
+              ]
+            ],
+            "correct": 1
+          },
+          {
+            "examples": [
+              [
+                [0, 170, 67],
+                [0, 170, 71],
+                [0, 170, 74]
+              ]
+            ],
+            "correct": 0
+          },
+          {
+            "examples": [
+              [
+                [0, 170, 67],
+                [0, 170, 70],
+                [0, 170, 74]
+              ]
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "title": "theory_6_play",
+        "body": "theory_6_play_body"
+      }
+    ],
+    "reviewLesson": "intro-theory-5",
+    "defaultSheet": false,
+    "allNotes": true,
+    "chordInput": true,
+    "preparations": [
+      {
+        "id": "intro-theory-6-broken",
+        "seconds": 16,
+        "label": "theory_broken"
+      }
+    ]
+  },
+  {
+    "id": "intro-theory-7",
+    "title": "theory_7",
+    "seconds": 16,
+    "lessonNumber": 27,
+    "steps": [
+      {
+        "title": "theory_close",
+        "body": "theory_close_body",
+        "image": "theory-close"
+      },
+      {
+        "title": "theory_close_build",
+        "body": "theory_close_build_body",
+        "interaction": "keys",
+        "retry": "theory_close_retry",
+        "low": 59,
+        "whites": 9,
+        "play": "chord",
+        "rounds": [
+          {
+            "prompt": "theory_close_f",
+            "given": [60],
+            "answer": [65, 69]
+          },
+          {
+            "prompt": "theory_close_g",
+            "given": [59],
+            "answer": [62, 67]
+          },
+          {
+            "prompt": "theory_common_f",
+            "answer": [60],
+            "retry": "theory_common_retry"
+          },
+          {
+            "prompt": "theory_common_g",
+            "answer": [67],
+            "retry": "theory_common_retry"
+          }
+        ]
+      },
+      {
+        "title": "theory_close_question",
+        "body": "theory_close_question_body",
+        "interaction": "quiz",
+        "choices": [
+          "theory_close_a",
+          "theory_close_b"
+        ],
+        "correct": 0
+      },
+      {
+        "title": "theory_7_play",
+        "body": "theory_7_play_body"
+      }
+    ],
+    "reviewLesson": "intro-theory-5",
+    "defaultSheet": false,
+    "allNotes": true,
+    "chordInput": true,
+    "preparations": [
+      {
+        "id": "intro-theory-7-broken",
+        "seconds": 16,
+        "label": "theory_broken"
+      }
+    ]
+  },
+  {
+    "id": "intro-theory-8",
+    "title": "theory_8",
+    "seconds": 16,
+    "lessonNumber": 28,
+    "steps": [
+      {
+        "title": "theory_accompany",
+        "body": "theory_accompany_body",
+        "image": "theory-accompany"
+      },
+      {
+        "title": "theory_choose_chord",
+        "body": "theory_choose_chord_body",
+        "interaction": "quiz",
+        "choices": [
+          "theory_chord_name_c",
+          "theory_chord_name_f",
+          "theory_chord_name_g"
+        ],
+        "shuffle": true,
+        "retry": "theory_choose_retry",
+        "rounds": [
+          {
+            "picture": "theory-bar-e",
+            "alt": "theory_bar_alt_e",
+            "correct": 0
+          },
+          {
+            "picture": "theory-bar-a",
+            "alt": "theory_bar_alt_a",
+            "correct": 1
+          },
+          {
+            "picture": "theory-bar-d",
+            "alt": "theory_bar_alt_d",
+            "correct": 2
+          },
+          {
+            "picture": "theory-bar-f",
+            "alt": "theory_bar_alt_f",
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "title": "theory_accompany_hear",
+        "body": "theory_accompany_hear_body",
+        "interaction": "quiz",
+        "choices": [
+          "intro_touch_a",
+          "intro_touch_b"
+        ],
+        "retry": "theory_accompany_retry",
+        "rounds": [
+          {
+            "prompt": "theory_first_half",
+            "examples": [
+              [
+                [0, 60, 60],
+                [60, 60, 60],
+                [0, 120, 48],
+                [0, 120, 52],
+                [0, 120, 55],
+                [120, 60, 67],
+                [180, 60, 67],
+                [120, 120, 48],
+                [120, 120, 52],
+                [120, 120, 55],
+                [240, 60, 69],
+                [300, 60, 69],
+                [240, 120, 48],
+                [240, 120, 53],
+                [240, 120, 57],
+                [360, 120, 67],
+                [360, 120, 48],
+                [360, 120, 52],
+                [360, 120, 55]
+              ],
+              [
+                [0, 60, 60],
+                [60, 60, 60],
+                [0, 120, 47],
+                [0, 120, 50],
+                [0, 120, 55],
+                [120, 60, 67],
+                [180, 60, 67],
+                [120, 120, 48],
+                [120, 120, 53],
+                [120, 120, 57],
+                [240, 60, 69],
+                [300, 60, 69],
+                [240, 120, 47],
+                [240, 120, 50],
+                [240, 120, 55],
+                [360, 120, 67],
+                [360, 120, 48],
+                [360, 120, 53],
+                [360, 120, 57]
+              ]
+            ],
+            "correct": 0
+          },
+          {
+            "prompt": "theory_second_half",
+            "examples": [
+              [
+                [0, 60, 65],
+                [60, 60, 65],
+                [0, 120, 47],
+                [0, 120, 50],
+                [0, 120, 55],
+                [120, 60, 64],
+                [180, 60, 64],
+                [120, 120, 48],
+                [120, 120, 53],
+                [120, 120, 57],
+                [240, 60, 62],
+                [300, 60, 62],
+                [240, 120, 48],
+                [240, 120, 52],
+                [240, 120, 55],
+                [360, 120, 60],
+                [360, 120, 47],
+                [360, 120, 50],
+                [360, 120, 55]
+              ],
+              [
+                [0, 60, 65],
+                [60, 60, 65],
+                [0, 120, 48],
+                [0, 120, 53],
+                [0, 120, 57],
+                [120, 60, 64],
+                [180, 60, 64],
+                [120, 120, 48],
+                [120, 120, 52],
+                [120, 120, 55],
+                [240, 60, 62],
+                [300, 60, 62],
+                [240, 120, 47],
+                [240, 120, 50],
+                [240, 120, 55],
+                [360, 120, 60],
+                [360, 120, 48],
+                [360, 120, 52],
+                [360, 120, 55]
+              ]
+            ],
+            "correct": 1
+          }
+        ]
+      },
+      {
+        "title": "theory_8_play",
+        "body": "theory_8_play_body",
+        "note": "theory_8_more"
+      }
+    ],
+    "reviewLesson": "intro-theory-7",
+    "defaultSheet": false,
+    "allNotes": true,
+    "chordInput": true,
+    "badge": "understand-music",
+    "preparations": [
+      {
+        "id": "intro-theory-8-left",
+        "seconds": 16,
+        "label": "theory_only_chords",
+        "allNotes": true
+      },
+      {
+        "id": "intro-theory-8-right",
+        "seconds": 16,
+        "label": "theory_only_melody"
+      }
+    ]
   }
 ]

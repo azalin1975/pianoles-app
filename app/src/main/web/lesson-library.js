@@ -647,6 +647,8 @@ export function bindLessonLibrary({ ui, preferences, getContext, readLesson, set
     const song = INTRO_EXERCISES.find(/** Match the selected course exercise. */ entry => entry.id === id);
     if (song) {
       ui.hands.value = song.twoHands ? "2" : "1";
+      // Chords need several notes per hand, which only the complete arrangement can ask for.
+      if (song.allNotes) ui.hands.value = "full";
       return useSong(song);
     }
   }
