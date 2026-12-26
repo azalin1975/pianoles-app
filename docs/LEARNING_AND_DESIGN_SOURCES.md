@@ -1,6 +1,6 @@
 # Bronnen voor lessen en appontwerp
 
-Dit overzicht legt vast welke theorieën, onderzoeken, websites en boeken bij de lessen en het ontwerp van PianoLes horen. De afspraken staan in [AGENTS.md](../AGENTS.md#bronnen-voor-lessen-en-appontwerp). Muziekbronnen en licenties staan apart in de [README](../README.md#muziekbronnen).
+Dit overzicht legt vast welke theorieën, onderzoeken, websites en boeken bij de lessen en het ontwerp van PianoLes horen. De afspraken staan in [AGENTS.md](../AGENTS.md#bronnen-voor-lessen-en-appontwerp). Muziekbronnen en licenties staan apart in de [README](../README.nl.md#muziekbronnen).
 
 **Belangrijk over de herkomst.** Bij het maken van de eerste twintig lessen is niet vastgelegd welke websites, lesboeken of pianomethodes zijn gebruikt. De projectbestanden, de Git-geschiedenis en de pull requests noemen er geen. Dit bestand reconstrueert die herkomst niet. De bronnen met status *Achteraf gecontroleerd* zijn op 23 december 2026 opgezocht om de lesinhoud te toetsen. Ze bevestigen een uitspraak, maar zijn geen bewijs dat de les erop is gebaseerd. Voor de lessen 21 tot en met 28 zijn de bronnen wel tijdens het maken geraadpleegd. Die hebben status *Gebruikt*. Geen enkele bron heeft PianoLes zelf getest.
 
